@@ -2,9 +2,21 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\BasicController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\HeroController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PricingController;
+use App\Http\Controllers\RequirementController;
+use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\UserPermissionController;
 use Illuminate\Support\Facades\Route;
+
+
+
+
+
+
 
 
 /*
@@ -44,6 +56,21 @@ Route::middleware('auth')->group(function () {
 
     Route::get('newform', [BasicController::class, 'newform']);
     Route::get('datatables', [BasicController::class, 'datatables']);
+
+    Route::resource('service', ServicesController::class);
+    Route::resource('hero', HeroController::class);
+    Route::resource('requirement', RequirementController::class);
+    Route::resource('faq', FaqController::class);
+    Route::resource('pricing', PricingController::class);
+
+    Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
 });
+
+
+
+Route::post('/payment/initiate', [PaymentController::class, 'initiate'])->name('payment.initiate');
+Route::post('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+Route::post('/payment/fail', [PaymentController::class, 'fail'])->name('payment.fail');
+Route::post('/payment/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
 
 require __DIR__ . '/auth.php';

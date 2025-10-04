@@ -24,108 +24,45 @@
     </div>
 
     <div class="services-grid">
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Manual J D S Calculations</h3>
-          <p>Load calculations, Equipment selection, and Duct design for your Residential projects.</p>
-          <a href="{{ route('manual-jds') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
 
+      @foreach ($services as $service)
       <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+        <div class="service-img" style="background-image: url('{{ $service->image }}');">
         </div>
         <div class="service-content">
-          <h3>Manual J and Manual S</h3>
-          <p>Blockload or Room-by-room Load calculations and Equipment selection tailored to your needs.</p>
-          <a href="{{ route('manual-js') }}}}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
+          <h3>{{ $service->name }}</h3>
+          <p>{{ \Illuminate\Support\Str::words($service->description, 10) }}</p>
 
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1614624532983-1fe21c6fce42?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Radiant Design</h3>
-          <p>Radiant floor heat or Snowmelt design for enhanced comfort and energy efficiency.</p>
-          <a href="{{ route('radiant-design') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
+          @php
+          // Map stored types to route names
+          $typeToRoute = [
+          'jds' => 'manual-jds',
+          'js' => 'manual-js',
+          'radiant' => 'radiant-design',
+          'rescheck' => 'rescheck',
+          'plumbing' => 'plumbing-design',
+          'electrical' => 'electrical',
+          'architecture' => 'architecture',
+          'material' => 'materialTakeoff',
+          ];
 
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Rescheck</h3>
-          <p>Rescheck - Compliance Certificate, determines if your home or addition meets the IECC energy codes.</p>
-          <a href="{{ route('rescheck') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
+          // Get the route name based on the stored type
+          $routeName = $typeToRoute[$service->type] ?? null;
+          @endphp
 
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1621926656233-26b6ae1457a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Professional Plumbing Design</h3>
-          <p>Complete plumbing system design, pipe sizing, and fixture selection for residential and commercial
-            buildings.</p>
-          <a href="{{ route('plumbing-design') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
+          @if ($routeName)
+          <a href="{{ route($routeName) }}" class="service-more">More <i class="fas fa-arrow-right"></i>
+          </a>
+          @endif
 
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Electrical System Design</h3>
-          <p>Comprehensive electrical design services including load calculations, panel scheduling, and code
-            compliance.</p>
-          <a href="{{ route('electrical') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
+          {{-- @php
+          $routeName = $service->type;
+          @endphp
+          <a href="{{ route($routeName) }}" class="service-more">More <i class="fas fa-arrow-right"></i></a> --}}
         </div>
       </div>
+      @endforeach
 
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Architectural Design Solutions</h3>
-          <p>Innovative architectural designs, space planning, and construction documentation for your projects.</p>
-          <a href="{{ route('architecture') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Material Takeoff</h3>
-          <p>Material takeoff is a detailed list of materials & their quantity, such as pipes and ducts, pertinent to
-            HVAC systems.</p>
-          <a href="{{ route('materialTakeoff') }}" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-img"
-          style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
-        </div>
-        <div class="service-content">
-          <h3>Express Delivery</h3>
-          <p>Are you in a hurry? We offer express delivery for an extra charge. Reach out to ask us about our
-            availability.</p>
-          <a href="#" class="service-more">More <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
     </div>
 
     <div class="accent-text">

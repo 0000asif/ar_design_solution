@@ -2,55 +2,98 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Faq;
+use App\Models\Hero;
+use App\Models\Pricing;
+use App\Models\Requirement;
+use App\Models\Services;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('home.index');
+        $services = Services::get();
+        return view('home.index', compact('services'));
     }
     public function manualJds()
     {
-        return view('home.manual_jds');
+        $hero = Hero::where('type', 'jds')->first();
+        $pricing = Pricing::where('type', 'jds')->first();
+        $requirement = Requirement::where('type', 'jds')->first();
+        $faqs = Faq::where('type', 'jds')->get();
+        return view('home.manual_jds', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
     public function manualJs()
     {
-        return view('home.manual_js');
+        $hero = Hero::where('type', 'js')->first();
+        $pricing = Pricing::where('type', 'js')->first();
+        $requirement = Requirement::where('type', 'js')->first();
+        $faqs = Faq::where('type', 'js')->get();
+        return view('home.manual_js', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function radiantDesign()
     {
-        return view('home.radiant_design');
+        $hero = Hero::where('type', 'radiant')->first();
+        $pricing = Pricing::where('type', 'radiant')->first();
+        $requirement = Requirement::where('type', 'radiant')->first();
+        $faqs = Faq::where('type', 'radiant')->get();
+        return view('home.radiant_design', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function rescheck()
     {
-        return view('home.rescheck');
+        $hero = Hero::where('type', 'rescheck')->first();
+        $pricing = Pricing::where('type', 'rescheck')->first();
+        $requirement = Requirement::where('type', 'rescheck')->first();
+        $faqs = Faq::where('type', 'rescheck')->get();
+        return view('home.rescheck', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function plumbingDesign()
     {
-        return view('home.plumbing_design');
+        $hero = Hero::where('type', 'plumbing')->first();
+        $pricing = Pricing::where('type', 'plumbing')->first();
+        $requirement = Requirement::where('type', 'plumbing')->first();
+        $faqs = Faq::where('type', 'plumbing')->get();
+
+        return view('home.plumbing_design', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function electrical()
     {
-        return view('home.electrical');
+        $hero = Hero::where('type', 'electrical')->first();
+        $pricing = Pricing::where('type', 'electrical')->first();
+        $requirement = Requirement::where('type', 'electrical')->first();
+        $faqs = Faq::where('type', 'electrical')->get();
+
+        return view('home.electrical', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function architecture()
     {
-        return view('home.architecture');
+        $hero = Hero::where('type', 'architecture')->first();
+        $pricing = Pricing::where('type', 'architecture')->first();
+        $requirement = Requirement::where('type', 'architecture')->first();
+        $faqs = Faq::where('type', 'architecture')->get();
+
+        return view('home.architecture', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function materialTakeoff()
     {
-        return view('home.material_takeoff');
+        $hero = Hero::where('type', 'material')->first();
+        $pricing = Pricing::where('type', 'material')->first();
+        $requirement = Requirement::where('type', 'material')->first();
+        $faqs = Faq::where('type', 'material')->get();
+
+        return view('home.material_takeoff', compact('hero', 'pricing', 'requirement', 'faqs'));
     }
 
     public function priceQuote()
     {
-        return view('home.price_quote');
+        $pricings = Pricing::get();
+        return view('home.price_quote', compact('pricings'));
     }
 }

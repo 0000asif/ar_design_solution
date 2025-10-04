@@ -1,7 +1,7 @@
 <!-- BEGIN: Sidebar-->
 <div class="page-sidebar custom-scroll" id="sidebar">
-    <div class="sidebar-header"><a class="sidebar-brand" href="{{ URL::to('dashboard')}}">IT Plan BD</a><a
-            class="sidebar-brand-mini" href="index.html">Rd</a><span class="sidebar-points"><span
+    <div class="sidebar-header"><a class="sidebar-brand" href="{{ URL::to('dashboard')}}">Asif Hossain</a><a
+            class="sidebar-brand-mini" href="{{ route('dashboard') }}">AJ</a><span class="sidebar-points"><span
                 class="badge badge-success badge-point mr-2"></span><span
                 class="badge badge-danger badge-point mr-2"></span><span
                 class="badge badge-warning badge-point"></span></span></div>
@@ -20,37 +20,121 @@
         <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Services</span><i
                     class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
-                <li><a href="{{ URL::to('newform') }}">New Form</a></li>
-                <li><a href="{{ URL::to('datatables') }}">Datatable</a></li>
+                <li><a href="{{ Route('service.index') }}">Services</a></li>
+                <li><a href="{{ route('service.create') }}">Create Service</a></li>
             </ul>
         </li>
-        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Hero Section
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Manual JDS
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
-                <li><a href="{{ URL::to('newform') }}">New Form</a></li>
-                <li><a href="{{ URL::to('datatables') }}">Datatable</a></li>
+                <li><a href="{{ route('hero.index', ['type' => 'jds']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'jds']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'jds']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'jds']) }}">FAQ Section</a></li>
             </ul>
         </li>
-        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Reports</span><i
-                    class="arrow la la-angle-right"></i></a>
-            <ul class="nav-2-level">
-                <li><a href="{{ URL::to('newform') }}">New Form</a></li>
-                <li><a href="{{ URL::to('datatables') }}">Datatable</a></li>
-            </ul>
-        </li>
-        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Requirements
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Manual JS
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
-                <li><a href="{{ URL::to('newform') }}">New Form</a></li>
-                <li><a href="{{ URL::to('datatables') }}">Datatable</a></li>
+                <li><a href="{{ route('hero.index', ['type' => 'js']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'js']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'js']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'js']) }}">FAQ Section</a></li>
             </ul>
         </li>
-        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">FAQs</span><i
-                    class="arrow la la-angle-right"></i></a>
+
+
+
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Radiant design
+                </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
-                <li><a href="{{ URL::to('newform') }}">New Form</a></li>
-                <li><a href="{{ URL::to('datatables') }}">Datatable</a></li>
+                <li><a href="{{ route('hero.index', ['type' => 'radiant']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'radiant']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'radiant']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'radiant']) }}">FAQ Section</a></li>
             </ul>
         </li>
+
+
+
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Rescheck
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('hero.index', ['type' => 'rescheck']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'rescheck']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'rescheck']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'rescheck']) }}">FAQ Section</a></li>
+            </ul>
+        </li>
+
+
+
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Plumbing
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('hero.index', ['type' => 'plumbing']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'plumbing']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'plumbing']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'plumbing']) }}">FAQ Section</a></li>
+            </ul>
+        </li>
+
+
+
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Electrical
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('hero.index', ['type' => 'electrical']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'electrical']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'electrical']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'electrical']) }}">FAQ Section</a></li>
+            </ul>
+        </li>
+
+
+
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Architecture
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('hero.index', ['type' => 'architecture']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'architecture']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'architecture']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'architecture']) }}">FAQ Section</a></li>
+            </ul>
+        </li>
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Material Takeoff
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('hero.index', ['type' => 'material']) }}">Hero Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'material']) }}">Pricing Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'material']) }}">Required Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'material']) }}">FAQ Section</a></li>
+            </ul>
+        </li>
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Price Quote
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('payments.index') }}">Payments</a></li>
+            </ul>
+        </li>
+
+
+
+
     </ul>
 </div><!-- END: Sidebar-->

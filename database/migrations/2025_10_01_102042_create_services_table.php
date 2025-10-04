@@ -19,6 +19,7 @@ class CreateServicesTable extends Migration
             $table->string('slug')->unique();
             $table->text('description');
             $table->string('image');
+            $table->string('type');
             $table->timestamps();
         });
     }

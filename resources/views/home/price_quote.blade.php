@@ -904,60 +904,16 @@
             <div class="form-group">
               <label>Select Required Services *</label>
               <div class="services-grid">
+
+                @foreach ($pricings as $pricing)
                 <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="manual-jds" data-price="240" data-price-per-sqft="0.12">
-                  <span>Manual JDS (Duct design)</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="manual-js-room" data-price="200"
-                    data-price-per-sqft="0.10">
-                  <span>Manual JS (Room by room)</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="manual-js-blockload" data-price="150"
+                  <input type="checkbox" name="services" value="manual-js-blockload" data-price="{{ $pricing->price }}"
                     data-price-per-sqft="0.08">
-                  <span>Manual JS (Blockload)</span>
+                  <span>{{ $pricing->title }}</span>
                 </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="rescheck" data-price="75">
-                  <span>Rescheck</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="title-24" data-price="50">
-                  <span>Title 24</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="florida-r405" data-price="50">
-                  <span>Florida R405 form</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="radiant-design" data-price-per-sqft="0.10">
-                  <span>Radiant Design</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="material-takeoff" data-price="150">
-                  <span>Material takeoff</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="erv-hrv-design" data-price="50">
-                  <span>ERV/HRV Design</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="express-delivery" data-price="100">
-                  <span>Express Delivery</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="plumbing" data-price="300">
-                  <span>Plumbing Design</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="electrical" data-price="350">
-                  <span>Electrical Design</span>
-                </label>
-                <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="architecture" data-price="500">
-                  <span>Architectural Design</span>
-                </label>
+                @endforeach
+
+
               </div>
             </div>
 
@@ -1222,17 +1178,33 @@
                 }
     
                 // Form submission
-                quoteForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-    
-                    // For this demo, we'll just show an alert
-                    alert('Thank you for your request! We will review your information and contact you shortly with a detailed quote.');
-    
-                    // Reset form
-                    quoteForm.reset();
-                    fileName.textContent = 'No file chosen';
-                    updatePrice();
-                    updateSubmitButton();
+                submitBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const formData = new FormData(quoteForm);
+                const services = [];
+                document.querySelectorAll('input[name="services"]:checked').forEach(cb => {
+                services.push(cb.value);
+                });
+                formData.append('services[]', services);
+                formData.append('amount', totalPrice);
+                
+                fetch("{{ url('/payment/initiate') }}", {
+                method: 'POST',
+                headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                if (data.GatewayPageURL) {
+                window.location.href = data.GatewayPageURL; // Redirect to SSLCommerz page
+                } else {
+                alert('Failed to connect to payment gateway.');
+                }
+                })
+                .catch(() => alert('Payment initialization error.'));
                 });
     
                 // Payment button click

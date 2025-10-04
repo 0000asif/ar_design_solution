@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Services;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ServicesController extends Controller
 {
@@ -14,7 +15,8 @@ class ServicesController extends Controller
      */
     public function index()
     {
-        //
+        $services = Services::get();
+        return view('admin.services.index', compact('services'));
     }
 
     /**
@@ -24,7 +26,7 @@ class ServicesController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.services.form');
     }
 
     /**
@@ -35,7 +37,30 @@ class ServicesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'type' => 'required|string|max:255',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $imageName = time() . '_' . uniqid() . '.' . $request->image->extension();
+            $request->image->move(public_path('service'), $imageName);
+            $imagePath = 'service/' . $imageName;
+        }
+
+        $slug = Str::slug($request->name);
+
+        Services::create([
+            'name' => $request->name,
+            'slug' => $slug,
+            'description' => $request->description,
+            'image' => $imagePath,
+            'type' => $request->type,
+        ]);
+
+        return redirect()->route('service.index')->with('success', 'Service created successfully.');
     }
 
     /**
@@ -55,9 +80,9 @@ class ServicesController extends Controller
      * @param  \App\Models\Services  $services
      * @return \Illuminate\Http\Response
      */
-    public function edit(Services $services)
+    public function edit(Services $service)
     {
-        //
+        return view('admin.services.form', compact('service'));
     }
 
     /**
@@ -67,9 +92,38 @@ class ServicesController extends Controller
      * @param  \App\Models\Services  $services
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Services $services)
+    public function update(Request $request, Services $service)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'type' => 'required|string|max:255',
+        ]);
+
+
+
+        if ($request->hasFile('image')) {
+            // Delete old image
+            if ($service->image && file_exists(public_path($service->image))) {
+                unlink(public_path($service->image));
+            }
+
+            $imageName = time() . '_' . uniqid() . '.' . $request->image->extension();
+            $request->image->move(public_path('service'), $imageName);
+            $service->image = 'service/' . $imageName;
+        }
+
+        $slug = Str::slug($request->name);
+
+        $service->name = $request->name;
+        $service->slug = $slug;
+        $service->description = $request->description;
+        $service->type = $request->type;
+
+        $service->save();
+
+        return redirect()->route('service.index')->with('success', 'Service updated successfully.');
     }
 
     /**
@@ -80,6 +134,14 @@ class ServicesController extends Controller
      */
     public function destroy(Services $services)
     {
-        //
+        $service = Services::find($services->id);
+
+        if ($service->image && file_exists(public_path($service->image))) {
+            unlink(public_path($service->image));
+        }
+
+        $service->delete();
+
+        return redirect()->route('service.index')->with('success', 'Service deleted successfully.');
     }
 }
