@@ -13,7 +13,7 @@ $hours = App\Models\Hour::get();
 
   {{-- favicon --}}
   @if(!empty($setting->favicon))
-  <link rel="icon" href="{{ asset($setting->favicon) }}" type="image/x-icon">
+  <link rel="icon" href="{{ asset('public/'.$setting->favicon) }}" type="image/x-icon">
   @endif
 
   <meta name="title" content="{{ $setting->meta_title ?? 'Air Design Solution' }}">
@@ -26,7 +26,7 @@ $hours = App\Models\Hour::get();
 
   {{-- Meta Image for social sharing (if needed for OG/SEO) --}}
   @if(!empty($setting->meta_image))
-  <meta property="og:image" content="{{ asset($setting->meta_image) }}">
+  <meta property="og:image" content="{{ asset('public/'.$setting->meta_image) }}">
   @endif
 
 
@@ -81,7 +81,7 @@ $hours = App\Models\Hour::get();
       <a href="{{ route('home') }}" class="logo">
         {{-- <i class="fas fa-fan logo-icon"></i>
         <div class="logo-text">Air <span>Design</span> Solution</div> --}}
-        <img src="{{ asset($setting->logo) }}" alt="logo" width="80">
+        <img src="{{ asset('public/'.$setting->logo) }}" alt="logo" width="80">
       </a>
 
       <ul class=" nav-menu">

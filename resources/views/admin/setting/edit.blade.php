@@ -102,7 +102,7 @@
       <div class="form-group">
         <label>Meta Image</label>
         @if ($setting->meta_image)
-        <div><img src="{{ asset($setting->meta_image) }}" height="60"></div>
+        <div><img src="{{ asset('public/'.$setting->meta_image) }}" height="60"></div>
         @endif
         <input type="file" name="meta_image" class="form-control mt-2">
       </div>
@@ -111,7 +111,7 @@
       <div class="form-group">
         <label>Logo</label><br>
         @if ($setting->logo)
-        <img src="{{ asset($setting->logo) }}" height="60">
+        <img src="{{ asset('public/'.$setting->logo) }}" height="60">
         @endif
         <input type="file" name="logo" class="form-control mt-2">
       </div>
@@ -120,7 +120,7 @@
       <div class="form-group">
         <label>Favicon</label><br>
         @if ($setting->favicon)
-        <img src="{{ asset($setting->favicon) }}" height="60">
+        <img src="{{ asset('public/'.$setting->favicon) }}" height="60">
         @endif
         <input type="file" name="favicon" class="form-control mt-2">
       </div>
