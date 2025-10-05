@@ -1,14 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+@php
+$setting = App\Models\Setting::first();
+$hours = App\Models\Hour::get();
+@endphp
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Air Design Solution | Expert HVAC Design Services</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <title>{{ $setting->site_title ?? 'Air Design Solution' }}</title>
+
+  {{-- favicon --}}
+  @if(!empty($setting->favicon))
+  <link rel="icon" href="{{ asset($setting->favicon) }}" type="image/x-icon">
+  @endif
+
+  <meta name="title" content="{{ $setting->meta_title ?? 'Air Design Solution' }}">
+  <meta name="description"
+    content="{{ $setting->meta_description ?? 'Expert HVAC Design Services tailored to your needs.' }}">
+  <meta name="keywords" content="{{ $setting->meta_keywords ?? 'HVAC, Design, Air Conditioning, Ventilation' }}">
+
+
   <meta name="csrf-token" content="{{ csrf_token() }}">
+
+  {{-- Meta Image for social sharing (if needed for OG/SEO) --}}
+  @if(!empty($setting->meta_image))
+  <meta property="og:image" content="{{ asset($setting->meta_image) }}">
+  @endif
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('home') }}/css/index.css">
+
   @stack('css')
   <style>
     .whatsapp-float {
@@ -54,11 +79,12 @@
   <header>
     <nav>
       <a href="{{ route('home') }}" class="logo">
-        <i class="fas fa-fan logo-icon"></i>
-        <div class="logo-text">Air <span>Design</span> Solution</div>
+        {{-- <i class="fas fa-fan logo-icon"></i>
+        <div class="logo-text">Air <span>Design</span> Solution</div> --}}
+        <img src="{{ asset($setting->logo) }}" alt="logo" width="80">
       </a>
 
-      <ul class="nav-menu">
+      <ul class=" nav-menu">
         <li><a href="{{ route('manual-jds') }}">Manual JDS</a></li>
         <li><a href="{{ route('manual-js') }}">Manual JS</a></li>
         <li><a href="{{ route('radiant-design') }}">Radiant design</a></li>
@@ -77,10 +103,10 @@
             <i class="fas fa-share-alt"></i>
           </div>
           <div class="social-icons">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="{{ $setting->facebook }}"><i class="fab fa-facebook-f"></i></a>
+            <a href="{{ $setting->twitter }}"><i class="fab fa-twitter"></i></a>
+            <a href="{{ $setting->linkedin }}"><i class="fab fa-linkedin-in"></i></a>
+            <a href="{{ $setting->youtube }}"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
       </div>
@@ -106,7 +132,8 @@
   </section>
 
   <!-- WhatsApp Floating Button -->
-  <a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+  <a href="https://wa.me/{{ $setting->whatsapp }}?text=Hi!%20I%20am%20interested%20in%20your%20services"
+    class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -115,15 +142,13 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-column">
-          <h3>Air Design Solution</h3>
-          <p>Doing business in all 50 US States. We offer a variety of services, including Manual JS, Manual JDS,
-            Radiant design, Rescheck, and Material takeoff. Whether you're a contractor or a DIY homeowner we're here to
-            take care of all your HVAC design needs.</p>
+          <h3>{{ $setting->site_title }}</h3>
+          <p>{{$setting->short_description}}</p>
           <div class="footer-social">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="{{ $setting->facebook }}"><i class="fab fa-facebook-f"></i></a>
+            <a href="{{ $setting->twitter }}"><i class="fab fa-twitter"></i></a>
+            <a href="{{ $setting->linkedin }}"><i class="fab fa-linkedin-in"></i></a>
+            <a href="{{ $setting->youtube }}"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
 
@@ -144,26 +169,28 @@
         <div class="footer-column">
           <h3>Business Hours</h3>
           <ul class="footer-links">
-            <li>Monday - Friday: 8:00 AM - 6:00 PM</li>
-            <li>Saturday: 9:00 AM - 2:00 PM</li>
-            <li>Sunday: Closed</li>
-            <li>Emergency services available</li>
+            @foreach ($hours as $hour)
+
+            <li>{{ $hour->day }} : {{ $hour->time }}</li>
+            @endforeach
           </ul>
         </div>
 
         <div class="footer-column">
           <h3>Contact Info</h3>
           <ul class="footer-links">
-            <li><i class="fas fa-map-marker-alt"></i> 123 Design Ave, Engineering City</li>
-            <li><i class="fas fa-phone"></i> (555) 123-4567</li>
-            <li><i class="fas fa-envelope"></i> info@airdesignsolution.com</li>
-            <li><i class="fas fa-clock"></i> Mon-Fri: 8AM-6PM</li>
+            <li><i class="fas fa-map-marker-alt"></i> {{ $setting->address }}</li>
+            <li><i class="fas fa-phone"></i> {{ $setting->phone }}</li>
+            <li><i class="fas fa-envelope"></i> {{ $setting->email }}</li>
+            <li><i class="fab fa-whatsapp"></i> {{ $setting->whatsapp }}</li>
           </ul>
         </div>
       </div>
 
       <div class="copyright">
-        <p>&copy; 2025 Air Design Solution. All Rights Reserved | Powerd by Techghiant pro | Developed by Talha & Asif
+        <p>&copy; {{ $setting->copyright_text }} | Powerd by <a href="https://techgiantpro.com" target="_blank"
+            style="color: #25D366">Tech
+            Giant Pro</a> | Developed by Talha & Asif
         </p>
       </div>
     </div>

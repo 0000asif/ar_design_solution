@@ -2,15 +2,22 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\BasicController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HourController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\RequirementController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserPermissionController;
 use Illuminate\Support\Facades\Route;
+
+
+
 
 
 
@@ -45,6 +52,8 @@ Route::get('/architecture', [HomeController::class, 'architecture'])->name('arch
 Route::get('material-take-off', [HomeController::class, 'materialTakeoff'])->name('materialTakeoff');
 Route::get('/price-quote', [HomeController::class, 'priceQuote'])->name('priceQuote');
 
+Route::get('/single-blog/{slug}', [HomeController::class, 'blogshow'])->name('single-blog');
+
 
 
 Route::get('/dashboard', function () {
@@ -62,8 +71,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('requirement', RequirementController::class);
     Route::resource('faq', FaqController::class);
     Route::resource('pricing', PricingController::class);
+    Route::resource('hours', HourController::class);
+    Route::resource('blogs', BlogController::class);
+    Route::resource('reviews', ReviewController::class);
+
+
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('settings/{setting}', [SettingController::class, 'update'])->name('settings.update');
 });
 
 

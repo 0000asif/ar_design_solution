@@ -882,7 +882,7 @@
               </div>
               <div class="form-group">
                 <label for="phone">Phone Number *</label>
-                <input type="text" id="phone" name="phone" required>
+                <input type="number" id="phone" name="phone" required>
               </div>
             </div>
 

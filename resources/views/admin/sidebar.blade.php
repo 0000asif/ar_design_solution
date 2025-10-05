@@ -134,6 +134,31 @@
         </li>
 
 
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Manage Aritical
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('blogs.index') }}">Articals List</a></li>
+            </ul>
+        </li>
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Manage Review
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('reviews.index') }}">Reviews List</a></li>
+            </ul>
+        </li>
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Website Settings
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('settings.index') }}">Update Settings</a></li>
+                <li><a href="{{ route('hours.index') }}">Service Ours</a></li>
+            </ul>
+        </li>
+
+
 
 
     </ul>

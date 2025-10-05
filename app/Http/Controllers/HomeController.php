@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
 use App\Models\Faq;
 use App\Models\Hero;
 use App\Models\Pricing;
 use App\Models\Requirement;
+use App\Models\Review;
 use App\Models\Services;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -14,8 +17,18 @@ class HomeController extends Controller
     public function index()
     {
         $services = Services::get();
-        return view('home.index', compact('services'));
+        $setting = Setting::first();
+        $blogs = Blog::latest()->get();
+        $reviews = Review::latest()->get();
+        return view('home.index', compact('services', 'setting', 'blogs','reviews'));
     }
+
+    public function blogshow($slug)
+    {
+        $blog = Blog::where('slug', $slug)->first();
+        return view('home.blogshow', compact('blog'));
+    }
+
     public function manualJds()
     {
         $hero = Hero::where('type', 'jds')->first();

@@ -344,7 +344,6 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af24?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center;
     background-size: cover;
     opacity: 0.15;
     z-index: -1;
@@ -876,7 +875,7 @@
   <div class="hero-bg"></div>
   <div class="hero-content">
     <div class="hero-text">
-      <h1 class="hero-title">{{ ucfirst($type) }}</h1>
+      <h1 class="hero-title">{{ $hero->title }}</h1>
       <div class="hero-description">
         {!! $hero->description !!}
       </div>
@@ -899,24 +898,21 @@
 <section class="report-section">
   <div class="container">
     <div class="section-title">
-      <h2>{{ ucfirst($type) }}</h2>
+      <h2>{{ $pricing->title }}</h2>
       <h3>${{ $pricing->under_price }} with 2 day delivery</h3>
     </div>
 
     <div class="report-content">
       <div class="report-details">
         {!! $pricing->description !!}
-        <div class="delivery">
-          <h4>Delivery Time</h4>
-          <p>2 business days<br> 24h Delivery Available</p>
-        </div>
+
       </div>
 
       <div class="report-sample">
         <div class="report-sample-img">
-          <img src="{{ asset($pricing->image) }}" alt="{{ ucfirst($type) }} Sample Report">
+          <img src="{{ asset($pricing->image) }}" alt="Sample Report">
         </div>
-        <a href="{{ asset($pricing->pdf_file) }}" class="hero-btn">Download {{ ucfirst($type) }} Sample Report</a>
+        <a href="{{ asset($pricing->pdf_file) }}" class="hero-btn">{{ $pricing->button_text }}</a>
       </div>
     </div>
   </div>
@@ -937,9 +933,9 @@
 
       <div class="requirements-sample">
         <div class="requirements-sample-img">
-          <img src="{{ asset($requirement->image) }}" alt="{{ ucfirst($type) }} Drawing">
+          <img src="{{ asset($requirement->image) }}" alt="Drawing">
         </div>
-        <a href="{{ asset($requirement->pdf_file) }}" class="hero-btn">Download Example {{ ucfirst($type) }} Drawing</a>
+        <a href="{{ asset($requirement->pdf_file) }}" class="hero-btn">{{ $requirement->button_text }}</a>
       </div>
     </div>
   </div>
