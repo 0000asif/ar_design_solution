@@ -907,8 +907,8 @@
 
                 @foreach ($pricings as $pricing)
                 <label class="service-checkbox">
-                  <input type="checkbox" name="services" value="manual-js-blockload" data-price="{{ $pricing->price }}"
-                    data-price-per-sqft="0.08">
+                  <input type="checkbox" name="services" value="{{ $pricing->title }}"
+                    data-price="{{ $pricing->price }}" data-price-per-sqft="0.08">
                   <span>{{ $pricing->title }}</span>
                 </label>
                 @endforeach

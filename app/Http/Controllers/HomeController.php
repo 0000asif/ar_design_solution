@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Models\Category;
+use App\Models\Design;
 use App\Models\Faq;
 use App\Models\Hero;
 use App\Models\Pricing;
@@ -20,7 +22,7 @@ class HomeController extends Controller
         $setting = Setting::first();
         $blogs = Blog::latest()->get();
         $reviews = Review::latest()->get();
-        return view('home.index', compact('services', 'setting', 'blogs','reviews'));
+        return view('home.index', compact('services', 'setting', 'blogs', 'reviews'));
     }
 
     public function blogshow($slug)
@@ -90,8 +92,20 @@ class HomeController extends Controller
         $pricing = Pricing::where('type', 'architecture')->first();
         $requirement = Requirement::where('type', 'architecture')->first();
         $faqs = Faq::where('type', 'architecture')->get();
+        $categories = Category::get();
 
-        return view('home.architecture', compact('hero', 'pricing', 'requirement', 'faqs'));
+        $designs = Design::with('category:id,name')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('home.architecture', compact('hero', 'pricing', 'requirement', 'faqs', 'categories', 'designs'));
+    }
+
+    // Optional API endpoint (for AJAX fetching)
+    public function getDesigns()
+    {
+        $designs = Design::with('category:id,name')->get();
+        return response()->json($designs);
     }
 
     public function materialTakeoff()

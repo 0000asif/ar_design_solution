@@ -13,13 +13,13 @@ document.addEventListener("mousemove", (e) => {
 });
 
 document.addEventListener("mousedown", () => {
-    cursor.style.transform = "scale(0.8)";
-    cursorFollower.style.transform = "scale(1.2)";
+    cursor.style.transform = "translate(-50%, -50%) scale(0.8)";
+    cursorFollower.style.transform = "translate(-50%, -50%) scale(1.2)";
 });
 
 document.addEventListener("mouseup", () => {
-    cursor.style.transform = "scale(1)";
-    cursorFollower.style.transform = "scale(1)";
+    cursor.style.transform = "translate(-50%, -50%) scale(1)";
+    cursorFollower.style.transform = "translate(-50%, -50%) scale(1)";
 });
 
 // Smoke Effect on Click

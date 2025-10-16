@@ -61,6 +61,32 @@ $hours = App\Models\Hour::get();
       transform: scale(1.1);
       color: #fff;
     }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      /* background: var(--primary); */
+      pointer-events: none;
+      mix-blend-mode: difference;
+      z-index: 9999;
+      transition: transform 0.2s;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-follower {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(14, 165, 233, 0.5);
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.6s ease;
+      transform: translate(-50%, -50%);
+    }
   </style>
 </head>
 

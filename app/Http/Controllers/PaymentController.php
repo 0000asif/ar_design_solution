@@ -15,6 +15,26 @@ class PaymentController extends Controller
         return view('admin.payments.index', compact('payments'));
     }
 
+    public function show($id)
+    {
+        $payment = QuoteOrder::findOrFail($id);
+        return view('admin.payments.show', compact('payment'));
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'order_status' => 'nullable|string'
+        ]);
+
+        $payment = QuoteOrder::findOrFail($id);
+        $payment->update([
+            'order_status' => $request->order_status ?? $payment->order_status
+        ]);
+
+        return redirect()->route('payments.show', $id)->with('success', 'Order status updated successfully');
+    }
+
 
     public function initiate(Request $request)
     {
@@ -57,7 +77,7 @@ class PaymentController extends Controller
             'store_id' => env('SSLCZ_STORE_ID'),
             'store_passwd' => env('SSLCZ_STORE_PASSWORD'),
             'total_amount' => $order->amount,
-            'currency' => 'USD',
+            'currency' => 'BDT',
             'tran_id' => $order->transaction_id,
             'success_url' => route('payment.success'),
             'fail_url' => route('payment.fail'),

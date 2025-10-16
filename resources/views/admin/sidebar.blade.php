@@ -39,7 +39,8 @@
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
                 <li><a href="{{ route('hero.index', ['type' => 'js']) }}">Hero Section</a></li>
-                <li><a href="{{ route('pricing.index', ['type' => 'js']) }}">Pricing Section</a></li>
+                <li><a href="{{ route('pricing.index', ['type' => 'js']) }}">Room By Room Pricing</a></li>
+                <li><a href="{{ route('blockload', ['type' => 'js']) }}">Blockload Pricing</a></li>
                 <li><a href="{{route('requirement.index', ['type' => 'js']) }}">Required Section</a></li>
                 <li><a href="{{ route('faq.index', ['type' => 'js']) }}">FAQ Section</a></li>
             </ul>
@@ -109,9 +110,12 @@
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
                 <li><a href="{{ route('hero.index', ['type' => 'architecture']) }}">Hero Section</a></li>
-                <li><a href="{{ route('pricing.index', ['type' => 'architecture']) }}">Pricing Section</a></li>
+                {{-- <li><a href="{{ route('pricing.index', ['type' => 'architecture']) }}">Pricing Section</a></li>
                 <li><a href="{{route('requirement.index', ['type' => 'architecture']) }}">Required Section</a></li>
-                <li><a href="{{ route('faq.index', ['type' => 'architecture']) }}">FAQ Section</a></li>
+                <li><a href="{{ route('faq.index', ['type' => 'architecture']) }}">FAQ Section</a></li> --}}
+
+                <li><a href="{{ route('categories.index') }}">Category</a></li>
+                <li><a href="{{ route('designs.index') }}">Designs</a></li>
             </ul>
         </li>
 
@@ -130,6 +134,15 @@
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
                 <li><a href="{{ route('payments.index') }}">Payments</a></li>
+            </ul>
+        </li>
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Design Orders
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('admin.orders.index') }}">
+                        Orders</a></li>
             </ul>
         </li>
 

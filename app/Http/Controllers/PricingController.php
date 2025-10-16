@@ -9,8 +9,15 @@ class PricingController extends Controller
 {
     public function index()
     {
-        $type = request()->query(key: 'type');
+        $type = request()->query('type');
         $pricing = Pricing::where('type', $type)->first();
+        return view('admin.pricings.form', compact('pricing'));
+    }
+
+    public function blockload()
+    {
+        $type = request()->query('type');
+        $pricing = Pricing::where('type', $type)->where('status', '1')->first();
         return view('admin.pricings.form', compact('pricing'));
     }
 

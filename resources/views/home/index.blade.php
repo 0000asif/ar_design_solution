@@ -186,7 +186,7 @@ $videoId = getYoutubeVideoId($setting->video_link);
     const placeholder = document.querySelector('.video-placeholder');
     const videoId = placeholder.getAttribute('data-video-id');
 
-    const playBtn = placeholder.querySelector('.play-button');
+     const playBtn = placeholder.querySelector('.play-button');
     playBtn.addEventListener('click', function () {
       placeholder.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="Video"
         frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

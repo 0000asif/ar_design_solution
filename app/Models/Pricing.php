@@ -19,6 +19,7 @@ class Pricing extends Model
         'button_text',
         'pdf_file',
         'image',
+        'status',
         'type',
     ];
 }

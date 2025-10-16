@@ -9,20 +9,6 @@ class QuoteOrder extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'first_name',
-        'last_name',
-        'email',
-        'phone',
-        'address',
-        'square_footage',
-        'services',
-        'amount',
-        'transaction_id',
-        'status'
-    ];
 
-    protected $casts = [
-        'services' => 'array',
-    ];
+    protected $guarded = [];
 }

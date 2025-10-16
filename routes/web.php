@@ -3,10 +3,14 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\BasicController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DesignController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HourController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\RequirementController;
@@ -15,6 +19,10 @@ use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserPermissionController;
 use Illuminate\Support\Facades\Route;
+
+
+
+
 
 
 
@@ -49,6 +57,22 @@ Route::get('/rescheck', [HomeController::class, 'rescheck'])->name('rescheck');
 Route::get('/plumbing-design', [HomeController::class, 'plumbingDesign'])->name('plumbing-design');
 Route::get('/electrical', [HomeController::class, 'electrical'])->name('electrical');
 Route::get('/architecture', [HomeController::class, 'architecture'])->name('architecture');
+
+Route::get('/api/designs', [DesignController::class, 'getDesigns']);
+Route::get('/design/{slug}', [DesignController::class, 'show'])->name('design.show');
+Route::get('/checkout/{slug}', [CheckoutController::class, 'index'])->name('checkout');
+
+
+Route::post('/order/store', [CheckoutController::class, 'initiate'])->name('order.initiate');
+Route::post('/order/success', [CheckoutController::class, 'success'])->name('order.success');
+Route::post('/order/fail', [CheckoutController::class, 'fail'])->name('order.fail');
+Route::post('/order/cancel', [CheckoutController::class, 'cancel'])->name('order.cancel');
+
+
+
+
+
+
 Route::get('material-take-off', [HomeController::class, 'materialTakeoff'])->name('materialTakeoff');
 Route::get('/price-quote', [HomeController::class, 'priceQuote'])->name('priceQuote');
 
@@ -74,10 +98,20 @@ Route::middleware('auth')->group(function () {
     Route::resource('hours', HourController::class);
     Route::resource('blogs', BlogController::class);
     Route::resource('reviews', ReviewController::class);
+    Route::resource('categories', CategoryController::class);
+    Route::resource('designs', DesignController::class);
 
+    Route::get('/blockload', [PricingController::class, 'blockload'])->name('blockload');
 
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+
+    Route::get('/payments/{id}', [PaymentController::class, 'show'])->name('payments.show');
+    Route::post('/payments/{id}/update-status', [PaymentController::class, 'updateStatus'])->name('payments.updateStatus');
+
+    Route::get('/orders', [OrderController::class, 'index'])->name('admin.orders.index');
+    Route::get('/orders/{id}', [OrderController::class, 'show'])->name('admin.orders.show');
+    Route::post('/orders/{id}/update-status', [OrderController::class, 'updateStatus'])->name('admin.orders.updateStatus');
 
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings/{setting}', [SettingController::class, 'update'])->name('settings.update');

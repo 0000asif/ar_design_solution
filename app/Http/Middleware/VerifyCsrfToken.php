@@ -15,5 +15,8 @@ class VerifyCsrfToken extends Middleware
         'payment/success',
         'payment/fail',
         'payment/cancel',
+        'order/success',
+        'order/fail',
+        'order/cancel',
     ];
 }

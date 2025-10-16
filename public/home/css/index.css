@@ -3,7 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: "Poppins", sans-serif;
-    cursor: none;
+    /* cursor: none; */
 }
 
 :root {
@@ -23,14 +23,15 @@
 /* Custom Cursor */
 .cursor {
     position: fixed;
-    width: 20px;
-    height: 20px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--primary);
+    /* background: var(--primary); */
     pointer-events: none;
     mix-blend-mode: difference;
     z-index: 9999;
     transition: transform 0.2s;
+    transform: translate(-50%, -50%);
 }
 
 .cursor-follower {
@@ -42,6 +43,7 @@
     pointer-events: none;
     z-index: 9998;
     transition: all 0.6s ease;
+    transform: translate(-50%, -50%);
 }
 
 /* Smoke Particles */
@@ -93,12 +95,10 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.2),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
     animation: shine 3s infinite;
 }
 
@@ -106,6 +106,7 @@ body {
     0% {
         left: -100%;
     }
+
     100% {
         left: 100%;
     }
@@ -150,9 +151,11 @@ nav {
     0% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.1);
     }
+
     100% {
         transform: scale(1);
     }
@@ -236,12 +239,10 @@ nav {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.2),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
     transition: left 0.5s;
 }
 
@@ -259,6 +260,7 @@ nav {
     0% {
         box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
     }
+
     100% {
         box-shadow: 0 6px 25px rgba(14, 165, 233, 0.7);
     }
@@ -344,8 +346,7 @@ nav {
     left: 0;
     width: 100%;
     height: 100%;
-    background: url("https://images.unsplash.com/photo-1503387762603-853d5f6a53b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")
-        no-repeat center center;
+    background: url("https://images.unsplash.com/photo-1503387762603-853d5f6a53b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80") no-repeat center center;
     /* background: url('./resources/hero-archi.jpg'); */
     background-size: cover;
     opacity: 0.15;
@@ -369,11 +370,9 @@ nav {
     font-size: 3rem;
     margin-bottom: 20px;
     line-height: 1.2;
-    background: linear-gradient(
-        135deg,
-        var(--primary) 0%,
-        var(--primary-light) 100%
-    );
+    background: linear-gradient(135deg,
+            var(--primary) 0%,
+            var(--primary-light) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: textGlow 3s infinite alternate;
@@ -383,6 +382,7 @@ nav {
     from {
         text-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
     }
+
     to {
         text-shadow: 0 0 20px rgba(14, 165, 233, 0.8),
             0 0 30px rgba(14, 165, 233, 0.6);
@@ -416,12 +416,10 @@ nav {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.2),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
     transition: left 0.5s;
 }
 
@@ -479,11 +477,9 @@ nav {
 }
 
 .service-card {
-    background: linear-gradient(
-        145deg,
-        rgba(30, 41, 59, 0.7) 0%,
-        rgba(15, 23, 42, 0.5) 100%
-    );
+    background: linear-gradient(145deg,
+            rgba(30, 41, 59, 0.7) 0%,
+            rgba(15, 23, 42, 0.5) 100%);
     border-radius: 15px;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -498,11 +494,9 @@ nav {
     transform: translateY(-10px) scale(1.02);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
         0 0 0 1px rgba(14, 165, 233, 0.1);
-    background: linear-gradient(
-        145deg,
-        rgba(30, 41, 59, 0.9) 0%,
-        rgba(15, 23, 42, 0.7) 100%
-    );
+    background: linear-gradient(145deg,
+            rgba(30, 41, 59, 0.9) 0%,
+            rgba(15, 23, 42, 0.7) 100%);
 }
 
 .service-card::before {
@@ -512,12 +506,10 @@ nav {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(14, 165, 233, 0.1),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(14, 165, 233, 0.1),
+            transparent);
     transition: left 0.7s;
 }
 
@@ -679,11 +671,9 @@ nav {
 .rush-delivery {
     padding: 80px 0;
     text-align: center;
-    background: linear-gradient(
-        135deg,
-        rgba(14, 165, 233, 0.1) 0%,
-        rgba(139, 92, 246, 0.1) 100%
-    );
+    background: linear-gradient(135deg,
+            rgba(14, 165, 233, 0.1) 0%,
+            rgba(139, 92, 246, 0.1) 100%);
 }
 
 .rush-delivery h2 {
@@ -721,11 +711,9 @@ nav {
 .review-card {
     min-width: 100%;
     padding: 40px;
-    background: linear-gradient(
-        145deg,
-        rgba(30, 41, 59, 0.7) 0%,
-        rgba(15, 23, 42, 0.5) 100%
-    );
+    background: linear-gradient(145deg,
+            rgba(30, 41, 59, 0.7) 0%,
+            rgba(15, 23, 42, 0.5) 100%);
     border-radius: 15px;
     box-sizing: border-box;
     border: 1px solid rgba(51, 65, 85, 0.3);
@@ -811,11 +799,9 @@ nav {
 
 .article-card {
     min-width: 300px;
-    background: linear-gradient(
-        145deg,
-        rgba(30, 41, 59, 0.7) 0%,
-        rgba(15, 23, 42, 0.5) 100%
-    );
+    background: linear-gradient(145deg,
+            rgba(30, 41, 59, 0.7) 0%,
+            rgba(15, 23, 42, 0.5) 100%);
     border-radius: 15px;
     overflow: hidden;
     transition: all 0.4s;
@@ -875,11 +861,9 @@ nav {
 .price-quote-section {
     padding: 100px 0;
     text-align: center;
-    background: linear-gradient(
-        135deg,
-        rgba(14, 165, 233, 0.1) 0%,
-        rgba(139, 92, 246, 0.1) 100%
-    );
+    background: linear-gradient(135deg,
+            rgba(14, 165, 233, 0.1) 0%,
+            rgba(139, 92, 246, 0.1) 100%);
 }
 
 .price-quote-section h2 {
