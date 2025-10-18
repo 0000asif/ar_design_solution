@@ -34,6 +34,8 @@ use Illuminate\Support\Facades\Route;
 
 
 
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -103,6 +105,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/blockload', [PricingController::class, 'blockload'])->name('blockload');
 
+    Route::get('/blockload/requirement', [RequirementController::class, 'requirement'])->name('blockload.requirement');
+
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
 
@@ -115,6 +119,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings/{setting}', [SettingController::class, 'update'])->name('settings.update');
+
+    Route::get('profile', [SettingController::class, 'profile'])->name('settings.profile');
+    Route::put('profile', [SettingController::class, 'updateprofile'])->name('settings.updateprofile');
 });
 
 

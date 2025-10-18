@@ -112,5 +112,6 @@
 @endsection
 
 @push('js')
+
 <script src="{{ asset('home') }}/js/manualjds.js"></script>
 @endpush

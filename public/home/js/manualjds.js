@@ -1,72 +1,14 @@
-// Custom Cursor
+// === Optional Fancy Cursor / Smoke Effects ===
 const cursor = document.querySelector(".cursor");
-const cursorFollower = document.querySelector(".cursor-follower");
-
+const follower = document.querySelector(".cursor-follower");
 document.addEventListener("mousemove", (e) => {
     cursor.style.left = e.clientX + "px";
     cursor.style.top = e.clientY + "px";
-
     setTimeout(() => {
-        cursorFollower.style.left = e.clientX + "px";
-        cursorFollower.style.top = e.clientY + "px";
+        follower.style.left = e.clientX + "px";
+        follower.style.top = e.clientY + "px";
     }, 100);
 });
-
-document.addEventListener("mousedown", () => {
-    cursor.style.transform = "scale(0.8)";
-    cursorFollower.style.transform = "scale(1.2)";
-});
-
-document.addEventListener("mouseup", () => {
-    cursor.style.transform = "scale(1)";
-    cursorFollower.style.transform = "scale(1)";
-});
-
-// Smoke Effect on Click
-document.addEventListener("click", (e) => {
-    createSmokeEffect(e.clientX, e.clientY);
-});
-
-function createSmokeEffect(x, y) {
-    const smoke = document.querySelector(".smoke");
-    const particles = 15;
-
-    for (let i = 0; i < particles; i++) {
-        const particle = document.createElement("div");
-        particle.classList.add("smoke-particle");
-        particle.style.left = x + "px";
-        particle.style.top = y + "px";
-
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 30 + Math.random() * 50;
-        const size = 3 + Math.random() * 5;
-
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-
-        smoke.appendChild(particle);
-
-        const animation = particle.animate(
-            [
-                { transform: `translate(0, 0)`, opacity: 1 },
-                {
-                    transform: `translate(${Math.cos(angle) * distance}px, ${
-                        Math.sin(angle) * distance
-                    }px)`,
-                    opacity: 0,
-                },
-            ],
-            {
-                duration: 800 + Math.random() * 400,
-                easing: "cubic-bezier(0.1, 0.8, 0.2, 1)",
-            }
-        );
-
-        animation.onfinish = () => {
-            particle.remove();
-        };
-    }
-}
 
 // FAQ Accordion
 document.addEventListener("DOMContentLoaded", function () {

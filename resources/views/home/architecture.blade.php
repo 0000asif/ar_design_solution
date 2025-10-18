@@ -734,12 +734,19 @@
   }
 
   @media (max-width: 992px) {
+
+    .report-content,
+    .requirements-content {
+      flex-direction: column;
+    }
+
     .hero-title {
       font-size: 2.5rem;
     }
 
-    .designs-grid {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    .report-sample,
+    .requirements-sample {
+      margin-top: 40px;
     }
   }
 
@@ -750,10 +757,6 @@
 
     .section-title h2 {
       font-size: 2rem;
-    }
-
-    .designs-grid {
-      grid-template-columns: 1fr;
     }
 
     .nav-actions {
@@ -779,7 +782,6 @@
     .nav-menu li {
       margin: 10px 0;
     }
-
   }
 </style>
 @endpush
@@ -928,6 +930,13 @@
 
     renderDesigns();
 
+    // Mobile Menu Toggle
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    mobileMenu.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    });
     // Purchase button functionality (redirect to detail page)
     document.addEventListener('click', (e) => {
       if (e.target.classList.contains('buy-btn')) {

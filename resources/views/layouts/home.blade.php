@@ -111,14 +111,46 @@ $hours = App\Models\Hour::get();
       </a>
 
       <ul class=" nav-menu">
-        <li><a href="{{ route('manual-jds') }}">Manual JDS</a></li>
-        <li><a href="{{ route('manual-js') }}">Manual JS</a></li>
-        <li><a href="{{ route('radiant-design') }}">Radiant design</a></li>
-        <li><a href="{{ route('rescheck') }}">Rescheck</a></li>
-        <li><a href="{{ route('plumbing-design') }}">Plumbing</a></li>
-        <li><a href="{{ route('electrical') }}">Electrical</a></li>
-        <li><a href="{{ route('architecture') }}">Architecture</a></li>
-        <li><a href="{{ route('materialTakeoff') }}">Material Takeoff</a></li>
+        <li>
+          <a href="{{ route('manual-jds') }}" class="{{ request()->routeIs('manual-jds') ? 'active' : '' }}">
+            Manual JDS
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('manual-js') }}" class="{{ request()->routeIs('manual-js') ? 'active' : '' }}">
+            Manual JS
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('radiant-design') }}" class="{{ request()->routeIs('radiant-design') ? 'active' : '' }}">
+            Radiant Design
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('rescheck') }}" class="{{ request()->routeIs('rescheck') ? 'active' : '' }}">
+            Rescheck
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('plumbing-design') }}" class="{{ request()->routeIs('plumbing-design') ? 'active' : '' }}">
+            Plumbing
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('electrical') }}" class="{{ request()->routeIs('electrical') ? 'active' : '' }}">
+            Electrical
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('architecture') }}" class="{{ request()->routeIs('architecture') ? 'active' : '' }}">
+            Architecture
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('materialTakeoff') }}" class="{{ request()->routeIs('materialTakeoff') ? 'active' : '' }}">
+            Material Takeoff
+          </a>
+        </li>
       </ul>
 
       <div class="nav-actions">

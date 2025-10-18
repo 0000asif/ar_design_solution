@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class SettingController extends Controller
 {
@@ -64,5 +65,37 @@ class SettingController extends Controller
         $setting->update($data);
 
         return redirect()->back()->with('success', 'Settings updated successfully.');
+    }
+
+    public function profile()
+    {
+        return view('admin.setting.profile');
+    }
+
+
+    public function updateprofile(Request $request)
+    {
+        $user = auth()->user();
+
+        $request->validate([
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'current_password' => 'required',
+            'password' => 'nullable|min:6|confirmed'
+        ]);
+
+        // Verify current password
+        if (!Hash::check($request->current_password, $user->password)) {
+            return back()->with('error', 'Current password is incorrect.');
+        }
+
+        $user->email = $request->email;
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
+
+        $user->save();
+
+        return back()->with('success', 'Account settings updated successfully!');
     }
 }

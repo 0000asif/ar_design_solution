@@ -43,9 +43,11 @@ class HomeController extends Controller
     {
         $hero = Hero::where('type', 'js')->first();
         $pricing = Pricing::where('type', 'js')->first();
+        $blockloadprice = Pricing::where('type', 'js')->where('status', '1')->first();
         $requirement = Requirement::where('type', 'js')->first();
+        $blockloadrequirement = Requirement::where('type', 'js')->where('status', '1')->first();
         $faqs = Faq::where('type', 'js')->get();
-        return view('home.manual_js', compact('hero', 'pricing', 'requirement', 'faqs'));
+        return view('home.manual_js', compact('hero', 'pricing', 'requirement', 'faqs', 'blockloadprice', 'blockloadrequirement'));
     }
 
     public function radiantDesign()

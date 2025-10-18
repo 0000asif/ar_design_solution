@@ -58,7 +58,7 @@
 
       <div class="report-sample">
         <div class="report-sample-img">
-          <img src="{{ asset($pricing->image) }}" alt="Manual JS Sample Report">
+          <img src="{{ asset('public/'.$pricing->image) }}" alt="Manual JS Sample Report">
         </div>
         <a href="{{asset('public/'.$pricing->pdf_file) }}" download class="hero-btn">{{ $pricing->button_text }}</a>
       </div>
@@ -67,10 +67,10 @@
 </section>
 
 <!--Blockload Manual J&S Report Section -->
-{{-- <section class="report-section">
+<section class="report-section">
   <div class="container">
     <div class="section-title">
-      <h2>Blockload Manual J&S</h2>
+      <h2>{{ $blockloadprice->title }}</h2>
       <p>
         Block load calculations are perfect for jobs where permits require a Manual J, but you’re only swapping the
         equipment. They make your life simple, and as we don’t have to design the whole house Room by Room, they’re more
@@ -79,50 +79,26 @@
       <br>
       <hr>
       <br><br>
-      <h3>Under 2000sqft: $100</h3>
-      <h3>Over 2000sqft: $0.05/sqft</h3>
+      <h3>Under 2000sqft: ${{ number_format($blockloadprice->under_price, 2) }}</h3>
+      <h3>Over 2000sqft: ${{ number_format($blockloadprice->over_price, 2) }}/sqft</h3>
     </div>
 
     <div class="report-content">
       <div class="report-details">
-        <h4>Report Includes</h4>
-        <ul>
-          <li>Manual J (Blockload Load Calculations)</li>
-          <li>Manual S (Equipment Selection)</li>
-        </ul>
-
-        <p class="note">☆ ACCA Approved Manual JDS<br>
-          ☆ ACCA Approved Software "Wrightsoft"<br>
-          ☆ Accepted in all 50 US states*</p>
-
-        <p>Please confirm with your Local Municipality what their requirements are.<br>
-          A Blockload Manual JS can't be upgraded to Manual D!
-          Shorter form available upon request.</p>
-
-        <div class="delivery">
-          <h4>Delivery Time</h4>
-          <p>3-4 days (depending on the size of the project)<br>
-            24h Delivery Available</p>
-        </div>
-
-        <div class="extras">
-          <h4>Extras</h4>
-          <p>Extra System/ Mini split head: $15<br>
-            Express Delivery, Rescheck</p>
-        </div>
+        {!! $blockloadprice->description ?? '' !!}
       </div>
 
       <div class="report-sample">
         <div class="report-sample-img">
-          <img
-            src="https://images.unsplash.com/photo-1581094794329-c8112a89af24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-            alt="Manual JDS Sample Report">
+          <img src="{{ asset('public/'. $blockloadprice->image) }}" alt="Manual JDS Sample Report">
         </div>
-        <a href="#" class="hero-btn">Download (Blockload) Sample Report</a>
+        <a href="{{asset('public/'.$blockloadprice->pdf_file) }}" download class="hero-btn">{{
+          $blockloadprice->button_text
+          }}</a>
       </div>
     </div>
   </div>
-</section> --}}
+</section>
 
 <!--Room-by-room design Requirements Section -->
 <section class="requirements-section">
@@ -149,44 +125,22 @@
 </section>
 
 <!--Blockload design Requirements Section -->
-{{-- <section class="requirements-section">
+<section class="requirements-section">
   <div class="container">
     <div class="requirements-content">
       <div class="requirements-text">
-        <h3>What information is needed for Manual JS?</h3>
-        <h2>Blockload design</h2>
-        <h4>Floor plans that include the following information:</h4>
-        <ul>
-          <li>Measurements (in feet) of all interior walls, including hallways and closets.</li>
-          <li>Windows, skylights, and exterior doors marked on the drawing and their size (WxH).</li>
-          <li>Room names</li>
-          <li>Ceiling height and marked vaulted areas (height of their low and high point or roof pitch).</li>
-          <li>Insulation values of the ceiling, walls, and floors.</li>
-          <li>Type of windows and their U value, if known.</li>
-          <li>If doing mini splits, please list the areas they would cover and mention if you have a preferred location
-            for them.</li>
-          <li>Preferred brand of equipment.</li>
-        </ul>
-
-        <p>If you don’t have official floor plans, you can always create a hand drawing (as shown on this drawing), but
-          I urge you to double-check all measurements, as people often miscalculate the measurements. In this case,
-          Graph paper will be your best friend.</p>
-        <br>
-        <p>If you don’t know something or don’t have a preference, I’ll make an educated guess or give you a
-          recommendation.</p>
+        {!! $blockloadrequirement->description ?? ''!!}
       </div>
 
       <div class="requirements-sample">
         <div class="requirements-sample-img">
-          <img
-            src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-            alt="Example Drawing">
-        </div>
-        <a href="#" class="hero-btn">Download Example Drawing (Blockload)</a>
+          <img src="{{ asset($blockloadrequirement->image) }}" alt="Example Drawing">
+        </div><a href="{{asset('public/'. $blockloadrequirement->pdf_file) }}" download class="hero-btn">
+          {{ $blockloadrequirement->button_text}}</a>
       </div>
     </div>
   </div>
-</section> --}}
+</section>
 
 <!-- FAQ Section -->
 <section class="faq-section">
@@ -215,5 +169,6 @@
 @endsection
 
 @push('js')
+
 <script src="{{ asset('home') }}/js/manualjs.js"></script>
 @endpush

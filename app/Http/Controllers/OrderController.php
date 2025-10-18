@@ -22,13 +22,11 @@ class OrderController extends Controller
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
-            'status' => 'required|in:pending,paid,failed,cancel',
             'order_status' => 'nullable|string',
         ]);
 
         $order = Order::findOrFail($id);
         $order->update([
-            'status' => $request->status,
             'order_status' => $request->order_status ?? $order->order_status,
         ]);
 

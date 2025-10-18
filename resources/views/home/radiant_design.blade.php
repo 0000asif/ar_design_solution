@@ -108,5 +108,6 @@
 @endsection
 
 @push('js')
+
 <script src="{{ asset('home') }}/js/radiant_design.js"></script>
 @endpush

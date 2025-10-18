@@ -41,7 +41,8 @@
                 <li><a href="{{ route('hero.index', ['type' => 'js']) }}">Hero Section</a></li>
                 <li><a href="{{ route('pricing.index', ['type' => 'js']) }}">Room By Room Pricing</a></li>
                 <li><a href="{{ route('blockload', ['type' => 'js']) }}">Blockload Pricing</a></li>
-                <li><a href="{{route('requirement.index', ['type' => 'js']) }}">Required Section</a></li>
+                <li><a href="{{route('requirement.index', ['type' => 'js']) }}">Required Room By Room</a></li>
+                <li><a href="{{route('blockload.requirement', ['type' => 'js']) }}">Required Blockload</a></li>
                 <li><a href="{{ route('faq.index', ['type' => 'js']) }}">FAQ Section</a></li>
             </ul>
         </li>
@@ -167,7 +168,7 @@
                 </span><i class="arrow la la-angle-right"></i></a>
             <ul class="nav-2-level">
                 <li><a href="{{ route('settings.index') }}">Update Settings</a></li>
-                <li><a href="{{ route('hours.index') }}">Service Ours</a></li>
+                <li><a href="{{ route('hours.index') }}">Service Hours</a></li>
             </ul>
         </li>
 

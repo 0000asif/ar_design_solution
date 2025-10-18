@@ -8,6 +8,7 @@
   </div>
 
   <div class="card-body">
+    @include('components.alert')
     <table class="table table-bordered">
       <tr>
         <th>Design</th>
@@ -38,7 +39,7 @@
         <td>{{ $order->transaction_id }}</td>
       </tr>
       <tr>
-        <th>Status</th>
+        <th>Payment Status</th>
         <td>
           @if($order->status == 'paid')
           <span class="badge bg-success">Paid</span>
@@ -53,7 +54,19 @@
       </tr>
       <tr>
         <th>Order Status</th>
-        <td>{{ ucfirst($order->order_status) }}</td>
+        <td>
+          @if($order->order_status == 'success')
+          <span class="badge bg-success">Success</span>
+          @elseif($order->order_status == 'failed')
+          <span class="badge bg-danger">Failed</span>
+          @elseif($order->order_status == 'cancel')
+          <span class="badge bg-secondary">Cancelled</span>
+          @elseif($order->order_status == 'delivery')
+          <span class="badge bg-secondary">Delivery</span>
+          @else
+          <span class="badge bg-warning text-dark">Pending</span>
+          @endif
+        </td>
       </tr>
       <tr>
         <th>Date</th>
@@ -71,6 +84,7 @@
           <option value="pending" {{ $order->order_status == 'pending' ? 'selected' : '' }}>Pending</option>
           <option value="delivery" {{ $order->order_status == 'delivery' ? 'selected' : '' }}>Delivery</option>
           <option value="failed" {{ $order->order_status == 'failed' ? 'selected' : '' }}>Failed</option>
+          <option value="success" {{ $order->order_status == 'success' ? 'selected' : '' }}>Success</option>
           <option value="cancel" {{ $order->order_status == 'cancel' ? 'selected' : '' }}>Cancelled</option>
         </select>
       </div>

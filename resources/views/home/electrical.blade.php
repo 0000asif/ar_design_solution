@@ -8,7 +8,6 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
-    cursor: none;
   }
 
   :root {
@@ -25,17 +24,19 @@
     --teal-light: #34d399;
   }
 
+
   /* Custom Cursor */
   .cursor {
     position: fixed;
-    width: 20px;
-    height: 20px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--primary);
+    /* background: var(--primary); */
     pointer-events: none;
     mix-blend-mode: difference;
     z-index: 9999;
     transition: transform 0.2s;
+    transform: translate(-50%, -50%);
   }
 
   .cursor-follower {
@@ -47,6 +48,7 @@
     pointer-events: none;
     z-index: 9998;
     transition: all 0.6s ease;
+    transform: translate(-50%, -50%);
   }
 
   /* Smoke Particles */
@@ -912,7 +914,7 @@
         <div class="report-sample-img">
           <img src="{{ asset($pricing->image) }}" alt="Sample Report">
         </div>
-        <a href="{{ asset($pricing->pdf_file) }}" class="hero-btn">{{ $pricing->button_text }}</a>
+        <a href="{{ asset('public/'.$pricing->pdf_file) }}" class="hero-btn">{{ $pricing->button_text }}</a>
       </div>
     </div>
   </div>
@@ -935,7 +937,7 @@
         <div class="requirements-sample-img">
           <img src="{{ asset($requirement->image) }}" alt="Drawing">
         </div>
-        <a href="{{ asset($requirement->pdf_file) }}" class="hero-btn">{{ $requirement->button_text }}</a>
+        <a href="{{ asset('public/'.$requirement->pdf_file) }}" class="hero-btn">{{ $requirement->button_text }}</a>
       </div>
     </div>
   </div>
@@ -977,8 +979,8 @@
       follower.style.top = e.clientY + 'px';
       }, 100);
       });
-  // FAQ Accordion
-            document.addEventListener('DOMContentLoaded', function () {
+      
+    document.addEventListener('DOMContentLoaded', function () {
                 const faqItems = document.querySelectorAll('.faq-item');
     
                 faqItems.forEach(item => {
@@ -1028,5 +1030,8 @@
                     observer.observe(el);
                 });
             });
+
+            
 </script>
+
 @endpush

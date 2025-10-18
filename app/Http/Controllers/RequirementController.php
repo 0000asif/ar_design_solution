@@ -112,4 +112,11 @@ class RequirementController extends Controller
         return redirect()->route('requirement.index')
             ->with('success', 'Requirement deleted successfully.');
     }
+
+    public function requirement()
+    {
+        $type = request()->query('type');
+        $requirement = Requirement::where('type', $type)->where('status', '1')->first();
+        return view('admin.requirements.form', compact('requirement'));
+    }
 }

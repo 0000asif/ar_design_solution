@@ -60,7 +60,7 @@
         <td>{{ $payment->transaction_id }}</td>
       </tr>
       <tr>
-        <th>Status</th>
+        <th>Payment Status</th>
         <td>
           @if($payment->status == 'paid')
           <span class="badge bg-success">Paid</span>
@@ -75,7 +75,19 @@
       </tr>
       <tr>
         <th>Order Status</th>
-        <td>{{ ucfirst($payment->order_status) }}</td>
+        <td>
+          @if($payment->order_status == 'success')
+          <span class="badge bg-success">Success</span>
+          @elseif($payment->order_status == 'failed')
+          <span class="badge bg-danger">Failed</span>
+          @elseif($payment->order_status == 'cancel')
+          <span class="badge bg-secondary">Cancelled</span>
+          @elseif($payment->order_status == 'delivery')
+          <span class="badge bg-secondary">Delivery</span>
+          @else
+          <span class="badge bg-warning text-dark">Pending</span>
+          @endif
+        </td>
       </tr>
       <tr>
         <th>Date</th>
@@ -92,6 +104,7 @@
         <select name="order_status" class="form-control">
           <option value="pending" {{ $payment->order_status == 'pending' ? 'selected' : '' }}>Pending</option>
           <option value="success" {{ $payment->order_status == 'success' ? 'selected' : '' }}>success</option>
+          <option value="delivery" {{ $payment->order_status == 'delivery' ? 'selected' : '' }}>success</option>
           <option value="failed" {{ $payment->order_status == 'failed' ? 'selected' : '' }}>Failed</option>
           <option value="cancel" {{ $payment->order_status == 'cancel' ? 'selected' : '' }}>Cancelled</option>
         </select>

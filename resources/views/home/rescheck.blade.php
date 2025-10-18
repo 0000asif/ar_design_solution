@@ -56,7 +56,7 @@
         @endif
 
         @if($pricing->pdf_file)
-        <a href="{{ asset($pricing->pdf_file) }}" download class="hero-btn">
+        <a href="{{ asset('public/'.$pricing->pdf_file) }}" download class="hero-btn">
           {{ $pricing->button_text ?? 'Download Sample Report' }}
         </a>
         @endif
@@ -86,7 +86,7 @@
         @endif
 
         @if($requirement->pdf_file)
-        <a href="{{ asset($requirement->pdf_file) }}" download class="hero-btn">
+        <a href="{{ asset('public/'.$requirement->pdf_file) }}" download class="hero-btn">
           {{ $requirement->button_text ?? 'Download Requirements' }}
         </a>
         @endif
