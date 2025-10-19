@@ -15,6 +15,11 @@ class BlogController extends Controller
         $blogs = Blog::latest()->get();
         return view('admin.blogs.index', compact('blogs'));
     }
+    public function create()
+    {
+        return view('admin.blogs.create');
+    }
+
 
     public function store(Request $request)
     {
@@ -43,12 +48,14 @@ class BlogController extends Controller
             'description' => $request->description,
         ]);
 
-        return response()->json(['message' => 'Blog created successfully!']);
+        return redirect()->back()->with('success', 'Blog created successfully!');
     }
+
+
 
     public function edit(Blog $blog)
     {
-        return response()->json($blog);
+        return view('admin.blogs.edit', compact('blog'));
     }
 
     public function update(Request $request, Blog $blog)
@@ -83,7 +90,7 @@ class BlogController extends Controller
             'description' => $request->description,
         ]);
 
-        return response()->json(['message' => 'Blog updated successfully!']);
+        return redirect()->back()->with('success', 'Blog Updated successfully!');
     }
 
     public function destroy(Blog $blog)

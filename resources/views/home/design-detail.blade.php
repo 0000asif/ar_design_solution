@@ -1,3 +1,7 @@
+@php
+$setting = App\Models\Setting::first();
+@endphp
+
 @extends('layouts.home')
 
 @push('css')
@@ -233,10 +237,10 @@
 
       <div class="btn-area">
         <a href="{{ url('checkout/'.$design->slug) }}" class="price-quote-btn btn">🛒 Buy Now</a>
-        <a href="mailto:info@yourdomain.com?subject=Inquiry about {{ urlencode($design->title) }}"
+        <a href="mailto:{{ $setting->email }}?subject=Inquiry about {{ urlencode($design->title) }}"
           class="btn btn-email">📧
           Email Contact</a>
-        <a href="https://wa.me/8801758040074?text={{ urlencode('Hello! I’m interested in '.$design->title.' design.') }}"
+        <a href="https://wa.me/{{ $setting->whatsapp }}?text={{ urlencode('Hello! I’m interested in '.$design->title.' design.') }}"
           target="_blank" class="btn btn-whatsapp">💬 WhatsApp</a>
       </div>
     </div>
