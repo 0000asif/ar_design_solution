@@ -14,11 +14,12 @@
     --dark: #0f172a;
     --darker: #020617;
     --light: #f1f5f9;
-    --gray: #64748b;
+    --gray: #ffffff;
     --gray-dark: #334155;
     --teal: #10b981;
     --teal-light: #34d399;
 }
+
 
 /* Custom Cursor */
 .cursor {
@@ -669,7 +670,7 @@ nav {
 
 /* Rush Delivery Section */
 .rush-delivery {
-    padding: 80px 0;
+    padding: 20px 0;
     text-align: center;
     background: linear-gradient(135deg,
             rgba(14, 165, 233, 0.1) 0%,

@@ -14,7 +14,7 @@ class Services extends Model
         'slug',
         'description',
         'image',
+        'is_active',
         'type',
     ];
-    
 }

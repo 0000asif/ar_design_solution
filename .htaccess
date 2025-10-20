@@ -1,50 +1,49 @@
 <IfModule mod_rewrite.c>
-<IfModule mod_negotiation.c>
-Options -MultiViews -Indexes
-</IfModule>
 
-Options -MultiViews -Indexes
+    # ===============================
+    # 📌 PHP Upload Limit Overrides
+    # ===============================
+    php_value upload_max_filesize 200M
+    php_value post_max_size 200M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
 
-RewriteEngine On
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
 
-# Handle Authorization Header
+    Options -MultiViews -Indexes
 
-RewriteCond %{HTTP:Authorization} .
+    RewriteEngine On
 
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    # ===============================
+    # 📌 Handle Authorization Header
+    # ===============================
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # ===============================
+    # 📌 Redirect Trailing Slashes If Not A Folder...
+    # ===============================
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
 
+    # ===============================
+    # 📌 Handle Front Controller...
+    # ===============================
+    RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.ico|\.woff|\.woff2|\.ttf|\.jpg|\.gif|robots\.txt)$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
 
-# Redirect Trailing Slashes If Not A Folder...
-
-RewriteCond %{REQUEST_FILENAME} !-d
-
-RewriteCond %{REQUEST_URI} (.+)/$
-
-RewriteRule ^ %1 [L,R=301]
-
-
-
-# Handle Front Controller...
-
-RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.ico|\.woff|\.woff2|\.ttf|\.jpg|\.gif|robots\.txt)$ [NC]
-
-RewriteCond %{REQUEST_FILENAME} !-d
-
-RewriteCond %{REQUEST_FILENAME} !-f
-
-RewriteRule ^ index.php [L]
-
-
-
-RewriteCond %{REQUEST_FILENAME} !-d
-
-RewriteCond %{REQUEST_FILENAME} !-f
-
-
-
-RewriteCond %{REQUEST_URI} !^/public/
-
-RewriteRule ^(.*)$ public/$1 [L]
+    # ===============================
+    # 📌 Redirect all to /public
+    # ===============================
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
 
 </IfModule>

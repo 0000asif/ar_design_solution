@@ -26,8 +26,8 @@ class RequirementController extends Controller
             'description' => 'required|string',
             'button_text' => 'nullable|string|max:100',
             'type' => 'required|string|max:100',
-            'pdf_file' => 'nullable|file|mimes:pdf|max:2048',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'pdf_file' => 'nullable|file|mimes:pdf|max:50048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5048',
         ]);
 
 
@@ -69,8 +69,8 @@ class RequirementController extends Controller
             'description' => 'required|string',
             'button_text' => 'nullable|string|max:100',
             'type' => 'required|string|max:100',
-            'pdf_file' => 'nullable|file|mimes:pdf|max:2048',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'pdf_file' => 'nullable|file|mimes:pdf|max:50048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5048',
         ]);
         $data = $request->all();
         if ($request->hasFile('pdf_file')) {

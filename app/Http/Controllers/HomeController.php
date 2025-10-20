@@ -18,7 +18,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $services = Services::get();
+        $services = Services::where('is_active', '1')->get();
         $setting = Setting::first();
         $blogs = Blog::latest()->get();
         $reviews = Review::latest()->get();

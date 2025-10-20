@@ -22,20 +22,6 @@ use Illuminate\Support\Facades\Route;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -122,6 +108,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('profile', [SettingController::class, 'profile'])->name('settings.profile');
     Route::put('profile', [SettingController::class, 'updateprofile'])->name('settings.updateprofile');
+
+    Route::post('/service/toggle-status', [ServicesController::class, 'toggleStatus'])
+        ->name('service.toggleStatus');
+
+    Route::post('/dashboard/toggle-service', [SettingController::class, 'toggleService'])
+        ->name('dashboard.toggle.service');
 });
 
 

@@ -17,7 +17,7 @@
     --dark: #0f172a;
     --darker: #020617;
     --light: #f1f5f9;
-    --gray: #64748b;
+    --gray: #ffffff;
     --gray-dark: #334155;
     --teal: #10b981;
     --teal-light: #34d399;
@@ -898,7 +898,7 @@
             <h3>Project Requirements</h3>
 
             <div class="form-group">
-              <label for="squareFootage">Total Air Conditioned Square Footage *</label>
+              <label for="squareFootage">Total Area Square Footage *</label>
               <input type="number" id="squareFootage" name="squareFootage" min="0" required>
             </div>
 
@@ -977,7 +977,7 @@
 
         <div class="payment-info">
           <i class="fas fa-credit-card"></i>
-          <span>We accept all major credit cards and secure payments via Stripe</span>
+          <span>We accept all major credit cards and secure payments via Online</span>
         </div>
       </div>
     </div>

@@ -144,4 +144,17 @@ class ServicesController extends Controller
 
         return redirect()->route('service.index')->with('success', 'Service deleted successfully.');
     }
+
+    public function toggleStatus(Request $request)
+    {
+        $service = Services::findOrFail($request->id);
+        $service->is_active = !$service->is_active;
+        $service->save();
+
+        return response()->json([
+            'status' => true,
+            'is_active' => $service->is_active,
+            'message' => $service->is_active ? 'Service activated successfully.' : 'Service deactivated successfully.'
+        ]);
+    }
 }

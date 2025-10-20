@@ -72,7 +72,7 @@
       {{-- PDF File --}}
       <div class="mb-3">
         <label>PDF File</label>
-        <input type="file" name="pdf_file" accept=".pdf" class="form-control">
+        <input type="file" name="pdf_file" class="form-control">
         @if (!empty($pricing->pdf_file))
         <a href="{{ asset('public/' . $pricing->pdf_file) }}" target="_blank" class="d-block mt-2">
           View Current File

@@ -36,6 +36,44 @@ $hours = App\Models\Hour::get();
 
   @stack('css')
   <style>
+    .neon-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .neon-drop {
+      position: absolute;
+      width: 2px;
+      height: 30px;
+      border-radius: 2px;
+      opacity: 0;
+      filter: blur(1px);
+      animation: neon-fall linear infinite;
+    }
+
+    @keyframes neon-fall {
+      0% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+
+      10%,
+      90% {
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
     .whatsapp-float {
       position: fixed;
       width: 55px;
@@ -91,10 +129,16 @@ $hours = App\Models\Hour::get();
 </head>
 
 <body>
+
+  <!-- Neon Rain Effect -->
+  <div class="neon-rain"></div>
+
   <!-- Custom Cursor -->
   <div class="cursor"></div>
   <div class="cursor-follower"></div>
   <div class="smoke"></div>
+
+
 
   <!-- Promo Banner -->
   <div class="promo-banner">
@@ -103,54 +147,80 @@ $hours = App\Models\Hour::get();
 
   <!-- Header -->
   <header>
+    @php
+    // You can fetch them in controller and pass to view OR do a quick lookup
+    $serviceSettings = \App\Models\ServiceSetting::pluck('status', 'name');
+    @endphp
+
     <nav>
       <a href="{{ route('home') }}" class="logo">
-        {{-- <i class="fas fa-fan logo-icon"></i>
-        <div class="logo-text">Air <span>Design</span> Solution</div> --}}
         <img src="{{ asset('public/'.$setting->logo) }}" alt="logo" width="80">
       </a>
 
-      <ul class=" nav-menu">
+      <ul class="nav-menu">
+        @if($serviceSettings['Manual JDS'] ?? false)
         <li>
           <a href="{{ route('manual-jds') }}" class="{{ request()->routeIs('manual-jds') ? 'active' : '' }}">
             Manual JDS
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Manual JS'] ?? false)
         <li>
           <a href="{{ route('manual-js') }}" class="{{ request()->routeIs('manual-js') ? 'active' : '' }}">
             Manual JS
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Radiant Design'] ?? false)
         <li>
           <a href="{{ route('radiant-design') }}" class="{{ request()->routeIs('radiant-design') ? 'active' : '' }}">
             Radiant Design
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Rescheck'] ?? false)
         <li>
           <a href="{{ route('rescheck') }}" class="{{ request()->routeIs('rescheck') ? 'active' : '' }}">
             Rescheck
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Plumbing'] ?? false)
         <li>
           <a href="{{ route('plumbing-design') }}" class="{{ request()->routeIs('plumbing-design') ? 'active' : '' }}">
             Plumbing
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Electrical'] ?? false)
         <li>
           <a href="{{ route('electrical') }}" class="{{ request()->routeIs('electrical') ? 'active' : '' }}">
             Electrical
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Architecture'] ?? false)
         <li>
           <a href="{{ route('architecture') }}" class="{{ request()->routeIs('architecture') ? 'active' : '' }}">
             Architecture
           </a>
         </li>
+        @endif
+
+        @if($serviceSettings['Material Takeoff'] ?? false)
         <li>
           <a href="{{ route('materialTakeoff') }}" class="{{ request()->routeIs('materialTakeoff') ? 'active' : '' }}">
             Material Takeoff
           </a>
         </li>
+        @endif
       </ul>
 
       <div class="nav-actions">
@@ -253,6 +323,41 @@ $hours = App\Models\Hour::get();
       </div>
     </div>
   </footer>
+
+  <script>
+    function createNeonRain() {
+      const rainContainer = document.querySelector('.neon-rain');
+      const dropsCount = 15;
+  
+      for (let i = 0; i < dropsCount; i++) {
+          const drop = document.createElement('div');
+          drop.classList.add('neon-drop');
+  
+          // Random horizontal position (in %)
+          const left = Math.random() * 100;
+          drop.style.left = `${left}%`;
+  
+          // Random animation delay and duration
+          const delay = Math.random() * 15;
+          const duration = 2 + Math.random() * 4;
+          drop.style.animationDelay = `${delay}s`;
+          drop.style.animationDuration = `${duration}s`;
+  
+          // Random neon color
+          // const colors = ['#fff', '#8b5cf6', '#38bdf8', '#10b981'];
+          const colors = ['#fff', '#fff', '#fff', '#fff'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          drop.style.background = `linear-gradient(to bottom, transparent, ${color})`;
+          // drop.style.boxShadow = `0 0 4px ${color}, 0 0 7px ${color}`;
+  
+          rainContainer.appendChild(drop);
+      }
+  }
+  
+  document.addEventListener("DOMContentLoaded", function () {
+      createNeonRain();
+  });
+  </script>
 
   @stack('js')
   <script src="{{ asset('home') }}/js/index.js"></script>

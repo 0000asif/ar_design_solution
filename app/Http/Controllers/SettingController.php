@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ServiceSetting;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -97,5 +98,17 @@ class SettingController extends Controller
         $user->save();
 
         return back()->with('success', 'Account settings updated successfully!');
+    }
+
+    public function toggleService(Request $request)
+    {
+        $service = ServiceSetting::findOrFail($request->id);
+        $service->status = !$service->status;
+        $service->save();
+
+        return response()->json([
+            'success' => true,
+            'status' => $service->status
+        ]);
     }
 }

@@ -17,7 +17,7 @@
     --dark: #0f172a;
     --darker: #020617;
     --light: #f1f5f9;
-    --gray: #64748b;
+    --gray: #ffffff;
     --gray-dark: #334155;
     --teal: #10b981;
     --teal-light: #34d399;
