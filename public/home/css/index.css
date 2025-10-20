@@ -15,7 +15,7 @@
     --darker: #020617;
     --light: #f1f5f9;
     --gray: #ffffff;
-    --gray-dark: #334155;
+    --gray-dark: #000000;
     --teal: #10b981;
     --teal-light: #34d399;
 }
@@ -339,6 +339,7 @@ nav {
     align-items: center;
     position: relative;
     overflow: hidden;
+    background-color: #000000;
 }
 
 .hero-bg {
@@ -437,7 +438,7 @@ nav {
 /* Services Section */
 .services {
     padding: 100px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: #000000;
 }
 
 .section-title {
@@ -577,7 +578,7 @@ nav {
 /* About Section */
 .about {
     padding: 100px 0;
-    background-color: rgba(2, 6, 23, 0.8);
+    background-color: rgba(0, 0, 0, 0.8);
 }
 
 .about-content {
@@ -692,7 +693,7 @@ nav {
 /* Reviews Section */
 .reviews {
     padding: 100px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
     position: relative;
 }
 
@@ -713,7 +714,7 @@ nav {
     min-width: 100%;
     padding: 40px;
     background: linear-gradient(145deg,
-            rgba(30, 41, 59, 0.7) 0%,
+            rgba(8, 8, 8, 0.7) 0%,
             rgba(15, 23, 42, 0.5) 100%);
     border-radius: 15px;
     box-sizing: border-box;
@@ -772,7 +773,7 @@ nav {
 /* Articles Section */
 .articles {
     padding: 100px 0;
-    background-color: rgba(2, 6, 23, 0.8);
+    background-color: rgba(0, 0, 0, 0.8);
 }
 
 .articles-carousel {

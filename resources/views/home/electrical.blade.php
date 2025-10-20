@@ -466,7 +466,7 @@
   /* Report Section */
   .report-section {
     padding: 80px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
   }
 
   .section-title {
@@ -571,7 +571,7 @@
   /* Requirements Section */
   .requirements-section {
     padding: 80px 0;
-    background-color: rgba(2, 6, 23, 0.8);
+    background-color: rgba(0, 0, 0, 0.8);
   }
 
   .requirements-content {
@@ -633,7 +633,7 @@
   /* FAQ Section */
   .faq-section {
     padding: 80px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(0, 2, 5, 0.7);
   }
 
   .faq-container {

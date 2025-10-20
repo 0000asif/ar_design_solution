@@ -337,7 +337,7 @@
   .hero {
     padding: 60px 0;
     text-align: center;
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    background: #000;
   }
 
   .hero-title {
@@ -376,7 +376,7 @@
   /* Design Showcase Section */
   .designs-section {
     padding: 80px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
   }
 
   .section-title {
@@ -574,7 +574,7 @@
   /* Services Section */
   .services-section {
     padding: 80px 0;
-    background-color: rgba(2, 6, 23, 0.8);
+    background-color: rgba(0, 0, 0, 0.8);
   }
 
   .services-grid {

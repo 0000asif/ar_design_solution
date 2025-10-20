@@ -392,7 +392,7 @@
   /* Quote Section */
   .quote-section {
     padding: 60px 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
   }
 
   .quote-container {
@@ -784,6 +784,26 @@
     }
   }
 
+  /* Pricing Section */
+  .pricing-reminder {
+    padding: 60px 0;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    text-align: center;
+  }
+
+  .pricing-reminder h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+  }
+
+  .pricing-reminder p {
+    font-size: 1.2rem;
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
   @media (max-width: 768px) {
     .hero-title {
       font-size: 1.8rem;
@@ -847,7 +867,8 @@
 <section class="pricing-reminder">
   <div class="container">
     <h2>Pricing</h2>
-    <p>Our transparent pricing structure caters to homeowners and businesses of all sizes.</p>
+    <p>{{ $pricingReminderText ?? 'Our transparent pricing structure caters to homeowners and businesses of all sizes.'
+      }}</p>
   </div>
 </section>
 
@@ -934,7 +955,8 @@
                 <i class="fas fa-cloud-upload-alt"></i>
                 <p>Please upload your floor plans with measurements of all interior walls, windows,
                   doors, and other relevant details.</p>
-                <input type="file" id="fileInput" class="file-input" accept=".pdf,.jpg,.jpeg,.png,.dwg" required>
+                <input type="file" id="fileInput" name="floor_plan" class="file-input"
+                  accept=".pdf,.jpg,.jpeg,.png,.dwg" required>
                 <label for="fileInput" class="file-label">Choose File</label>
                 <div class="file-name" id="fileName">No file chosen</div>
               </div>
@@ -946,7 +968,8 @@
                 <i class="fas fa-cloud-upload-alt"></i>
                 <p>You can upload additional files like site plans, elevation drawings, or
                   specifications.</p>
-                <input type="file" id="additionalFiles" class="file-input" accept=".pdf,.jpg,.jpeg,.png,.dwg" multiple>
+                <input type="file" name="others" id="additionalFiles" class="file-input"
+                  accept=".pdf,.jpg,.jpeg,.png,.dwg" multiple>
                 <label for="additionalFiles" class="file-label">Choose Files</label>
                 <div class="file-name" id="additionalFileName">No files chosen</div>
               </div>

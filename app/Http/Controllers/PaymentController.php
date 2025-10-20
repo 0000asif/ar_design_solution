@@ -46,8 +46,23 @@ class PaymentController extends Controller
             'address'   => 'required|string',
             'squareFootage' => 'required|integer',
             'services'  => 'required|array',
+            'others'    => 'nullable|file|max:50048',
+            'floor_plan' => 'nullable|file|max:50048',
             'amount'    => 'required|numeric|min:1',
         ]);
+
+        if ($request->hasFile('others')) {
+            $fileName = time() . '_' . uniqid() . '.' . $request->file('others')->extension();
+            $request->file('others')->move(public_path('uploads/others'), $fileName);
+            $data['others'] = 'uploads/others/' . $fileName;
+        }
+
+        if ($request->hasFile('floor_plan')) {
+            $fileName = time() . '_' . uniqid() . '.' . $request->file('floor_plan')->extension();
+            $request->file('floor_plan')->move(public_path('uploads/floor_plans'), $fileName);
+            $data['floor_plan'] = 'uploads/floor_plans/' . $fileName;
+        }
+
 
         // Normalize keys to match the DB column names
         $normalized = [
@@ -60,6 +75,8 @@ class PaymentController extends Controller
             'services'   => $data['services'], // This will be casted automatically
             'amount'     => $data['amount'],
             'transaction_id' => uniqid('txn_'),
+            'others'     => $data['others'] ?? null,
+            'floor_plan' => $data['floor_plan'] ?? null,
             'status'     => 'pending',
         ];
 
@@ -84,7 +101,7 @@ class PaymentController extends Controller
             'cancel_url' => route('payment.cancel'),
 
             // Customer info
-            'cus_name' => $order->firstName . ' ' . $order->lastName,
+            'cus_name' => $order->first_name . ' ' . $order->last_name,
             'cus_email' => $order->email,
             'cus_add1' => $order->address,
             'cus_phone' => $order->phone,

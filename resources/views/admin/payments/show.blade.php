@@ -93,6 +93,24 @@
         <th>Date</th>
         <td>{{ $payment->created_at->format('d M Y h:i A') }}</td>
       </tr>
+      <tr>
+        <th>Floor Plan</th>
+        <td>
+          <a href="{{ asset('public/'.$payment->floor_plan) }}" target="_blank" class="btn btn-primary">Show File</a>
+
+          <a href="{{ asset('public/'.$payment->floor_plan) }}" download class="btn btn-success">Download</a>
+
+        </td>
+      </tr>
+      <tr>
+        <th>Others File</th>
+        <td>
+          <a href="{{ asset('public/'.$payment->others) }}" target="_blank" class="btn btn-primary">Show File</a>
+
+          <a href="{{ asset('public/'.$payment->others) }}" download class="btn btn-success">Download</a>
+
+        </td>
+      </tr>
     </table>
   </div>
 
