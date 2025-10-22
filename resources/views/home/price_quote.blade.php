@@ -846,10 +846,56 @@
       grid-template-columns: 1fr;
     }
   }
+
+  .loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+  }
+
+  .loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loader-overlay p {
+    color: #fff;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+  }
 </style>
 @endpush
 
 @section('content')
+
+<div id="loader" class="loader-overlay">
+  <div class="loader"></div>
+  <p>Processing your payment...</p>
+</div>
 
 <!-- Hero Section -->
 <section class="hero">
@@ -1035,6 +1081,8 @@
                 const submitBtn = document.getElementById('submitBtn');
                 const fileInput = document.getElementById('fileInput');
                 const fileName = document.getElementById('fileName');
+                const additionalFiles = document.getElementById('additionalFiles');
+                const additionalFileName = document.getElementById('additionalFileName');
                 const quoteForm = document.getElementById('quoteForm');
     
                 let totalPrice = 0;
@@ -1046,6 +1094,16 @@
                         fileName.textContent = this.files[0].name;
                     } else {
                         fileName.textContent = 'No file chosen';
+                    }
+                    updateSubmitButton();
+                });
+
+                // File upload handler
+                additionalFiles.addEventListener('change', function () {
+                    if (this.files.length > 0) {
+                        additionalFileName.textContent = this.files[0].name;
+                    } else {
+                        additionalFileName.textContent = 'No file chosen';
                     }
                     updateSubmitButton();
                 });
@@ -1151,9 +1209,11 @@
                     }
                 }
     
-                // Form submission
                 submitBtn.addEventListener('click', function (e) {
                 e.preventDefault();
+                
+                // Show loader
+                document.getElementById('loader').style.display = 'flex';
                 
                 const formData = new FormData(quoteForm);
                 const services = [];
@@ -1172,14 +1232,51 @@
                 })
                 .then(res => res.json())
                 .then(data => {
+                // Hide loader
+                document.getElementById('loader').style.display = 'none';
+                
                 if (data.GatewayPageURL) {
-                window.location.href = data.GatewayPageURL; // Redirect to SSLCommerz page
+                window.location.href = data.GatewayPageURL;
                 } else {
                 alert('Failed to connect to payment gateway.');
                 }
                 })
-                .catch(() => alert('Payment initialization error.'));
+                .catch(() => {
+                // Hide loader on error too
+                document.getElementById('loader').style.display = 'none';
+                alert('Payment initialization error.');
                 });
+                });
+
+                // // Form submission
+                // submitBtn.addEventListener('click', function (e) {
+                // e.preventDefault();
+                
+                // const formData = new FormData(quoteForm);
+                // const services = [];
+                // document.querySelectorAll('input[name="services"]:checked').forEach(cb => {
+                // services.push(cb.value);
+                // });
+                // formData.append('services[]', services);
+                // formData.append('amount', totalPrice);
+                
+                // fetch("{{ url('/payment/initiate') }}", {
+                // method: 'POST',
+                // headers: {
+                // 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                // },
+                // body: formData
+                // })
+                // .then(res => res.json())
+                // .then(data => {
+                // if (data.GatewayPageURL) {
+                // window.location.href = data.GatewayPageURL; // Redirect to SSLCommerz page
+                // } else {
+                // alert('Failed to connect to payment gateway.');
+                // }
+                // })
+                // .catch(() => alert('Payment initialization error.'));
+                // });
     
                 // Payment button click
                 paymentBtn.addEventListener('click', function () {
