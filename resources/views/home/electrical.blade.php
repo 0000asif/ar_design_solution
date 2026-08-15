@@ -891,8 +891,8 @@
 <!-- Pricing Reminder Section -->
 <section class="pricing-reminder">
   <div class="container">
-    <h2>Pricing</h2>
-    <p>Our transparent pricing structure caters to homeowners and businesses of all sizes.</p>
+    <h2>{{  $pricing->main_price_text }}</h2>
+    <p>{{ $pricing->main_price_desc }}</p>
   </div>
 </section>
 
@@ -901,7 +901,7 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $pricing->title }}</h2>
-      <h3>${{ $pricing->under_price }} with 2 day delivery</h3>
+      <h3>${{ $pricing->price }} with {{ $pricing->days ?? '1' }} day delivery</h3>
     </div>
 
     <div class="report-content">
@@ -924,8 +924,8 @@
 <section class="requirements-section">
   <div class="container">
     <div class="section-title">
-      <h2>What's needed?</h2>
-      <p>Get familiar with the Requirements.</p>
+      <h2>{{ $requirement->title }}</h2>
+      <p>{{ $requirement->sub_title }}</p>
     </div>
 
     <div class="requirements-content">
@@ -946,10 +946,8 @@
 <!-- FAQ Section -->
 <section class="faq-section">
   <div class="container">
-    <div class="section-title">
-      <h2>Questions & Answers</h2>
-      <p>Be informed what's included in the package and the project's requirements</p>
-    </div>
+    
+    @include('home.faqtext')
 
     <div class="faq-container">
       @foreach($faqs as $faq)

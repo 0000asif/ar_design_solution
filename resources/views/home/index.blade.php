@@ -1,16 +1,17 @@
 @extends('layouts.home')
 
 @section('content')
+@php
+$homepage = App\Models\Homepage::first();
+@endphp
 <!-- Hero Section -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
     <div class="hero-text">
-      <h1 class="hero-title">Expert HVAC Design and Load Calculations</h1>
-      <p class="hero-description">We offer a variety of fast and reliable services, including Manual J, Manual S,
-        Manual D, Radiant design, ERV Design, Rescheck, Florida R405, Title 24, and Material takeoff. Whether you're a
-        contractor or a DIY homeowner, we're here to take care of all your HVAC design needs.</p>
-      <a href="{{ route('priceQuote') }}" class="hero-btn">Price Quote</a>
+      <h1 class="hero-title">{{ $homepage->hero_title }}</h1>
+      <p class="hero-description">{{$homepage->hero_desc}}</p>
+      <a href="{{ route('priceQuote') }}" class="hero-btn">{{ $homepage->hero_button }}</a>
     </div>
   </div>
 </section>
@@ -19,8 +20,8 @@
 <section class="services">
   <div class="container">
     <div class="section-title">
-      <h2>HVAC Design Services</h2>
-      <p>Fast and reliable HVAC design services for contractors and DIY homeowners. We've got you covered.</p>
+      <h2>{{ $homepage->service_title }}</h2>
+      <p>{{ $homepage->service_desc }}</p>
     </div>
 
     <div class="services-grid">
@@ -66,7 +67,7 @@
     </div>
 
     <div class="accent-text">
-      ACCA Compliant HVAC Calculations<br>Servicing all 50 US States
+      {{ $homepage->service_end }}
     </div>
   </div>
 </section>
@@ -111,8 +112,8 @@ $videoId = getYoutubeVideoId($setting->video_link);
 <!-- Rush Delivery Section -->
 <section class="rush-delivery">
   <div class="container">
-    <h2>Are you in a rush?</h2>
-    <p>Ask us about our 24h delivery.</p>
+    <h2>{{ $homepage->rush_title }}</h2>
+    <p>{{ $homepage->rush_desc }}</p>
   </div>
 </section>
 
@@ -120,8 +121,8 @@ $videoId = getYoutubeVideoId($setting->video_link);
 <section class="reviews">
   <div class="container">
     <div class="section-title">
-      <h2>Customer Reviews</h2>
-      <p>What our clients say about our services</p>
+      <h2>{{ $homepage->review_title }}</h2>
+      <p>{{ $homepage->review_desc	 }}</p>
     </div>
 
     <div class="reviews-carousel">
@@ -153,8 +154,8 @@ $videoId = getYoutubeVideoId($setting->video_link);
 <section class="articles">
   <div class="container">
     <div class="section-title">
-      <h2>Articles</h2>
-      <p>Learn what are the best HVAC practices and how to build a quality HVAC system with a long lifespan.</p>
+      <h2>{{ $homepage->artical_title }}</h2>
+      <p>{{ $homepage->artical_desc }}</p>
     </div>
 
     <div class="articles-carousel">

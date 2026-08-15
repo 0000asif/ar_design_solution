@@ -24,6 +24,13 @@
           required>
       </div>
 
+      {{-- Title --}}
+      <div class="mb-3">
+        <label>Sub Title</label>
+        <input type="text" name="sub_title" class="form-control" value="{{ old('sub_title', $requirement->sub_title ?? '') }}"
+          required>
+      </div>
+
       {{-- Description --}}
       <div class="mb-3">
         <label>Description</label>

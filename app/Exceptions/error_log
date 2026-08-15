@@ -1,0 +1,4 @@
+[25-May-2026 20:14:37 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Exceptions\Handler" not found in /home/ardesign/public_html/app/Exceptions/Handler.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/ardesign/public_html/app/Exceptions/Handler.php on line 8

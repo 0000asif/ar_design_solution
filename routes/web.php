@@ -17,8 +17,10 @@ use App\Http\Controllers\RequirementController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\TextController;
 use App\Http\Controllers\UserPermissionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactController;
 
 
 
@@ -55,6 +57,17 @@ Route::post('/order/store', [CheckoutController::class, 'initiate'])->name('orde
 Route::post('/order/success', [CheckoutController::class, 'success'])->name('order.success');
 Route::post('/order/fail', [CheckoutController::class, 'fail'])->name('order.fail');
 Route::post('/order/cancel', [CheckoutController::class, 'cancel'])->name('order.cancel');
+
+Route::view('/about', 'home.about');
+
+// Contact Page View Route
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+
+// Contact Form Submit Route (এটি মিসিং থাকার কারণেই Error আসছে)
+Route::post('/contact-send', [ContactController::class, 'send'])->name('contact.send');
+
+Route::view('/terms-of-service', 'home.terms');
+Route::view('/privacy-policy', 'home.privacy');
 
 
 
@@ -114,6 +127,14 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/dashboard/toggle-service', [SettingController::class, 'toggleService'])
         ->name('dashboard.toggle.service');
+
+        Route::get('homepagetext',[TextController::class,'homepage'])->name('homepage');
+        Route::get('pagetext/faq',[TextController::class,'faqpagetext'])->name('faq.homepage');
+        Route::post('updatehomepage/{id}',[TextController::class,'updatehomepage'])->name('homepage.update');
+
+
+        Route::get('price-quotepage',[TextController::class,'pricepage'])->name('pricepage');
+        Route::post('update-pricepage/{id}',[TextController::class,'updatepricepage'])->name('pricepage.update');
 });
 
 

@@ -23,8 +23,8 @@
 <!-- Pricing Reminder Section -->
 <section class="pricing-reminder">
   <div class="container">
-    <h2>Pricing</h2>
-    <p>Our transparent pricing structure caters to homeowners and businesses of all sizes.</p>
+    <h2>{{ $pricing->main_price_text }}</h2>
+    <p>{{ $pricing->main_price_desc }}</p>
   </div>
 </section>
 
@@ -33,21 +33,15 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $pricing->title }}</h2>
-      <p>
-        Room by Room calculations are used when you’re adding mini-splits, as in this case, we need to know the
-        individual room load and CFM. They can also be used when you plan to add duct design in the future, but you
-        haven’t reached this stage yet. While a Room by Room design can be transitioned to a Manual D (Duct design), a
-        Blockload Manual JS can’t, as it’s missing the individual room load.
-      </p>
       <br>
       <hr>
       <br><br>
       @if($pricing->under_price)
-      <h3>Under 2000sqft: ${{ number_format($pricing->under_price, 2) }}</h3>
+      <h3>Under {{ $pricing->sqft_number }} sqft: ${{ number_format($pricing->under_price, 2) }}</h3>
       @endif
 
       @if($pricing->over_price)
-      <h3>Over 2000sqft: ${{ number_format($pricing->over_price, 2) }}/sqft</h3>
+      <h3>Over {{ $pricing->sqft_number }} sqft: ${{ number_format($pricing->over_price, 2) }}/sqft</h3>
       @endif
     </div>
 
@@ -71,16 +65,12 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $blockloadprice->title }}</h2>
-      <p>
-        Block load calculations are perfect for jobs where permits require a Manual J, but you’re only swapping the
-        equipment. They make your life simple, and as we don’t have to design the whole house Room by Room, they’re more
-        cost-effective.
-      </p>
+      
       <br>
       <hr>
       <br><br>
-      <h3>Under 2000sqft: ${{ number_format($blockloadprice->under_price, 2) }}</h3>
-      <h3>Over 2000sqft: ${{ number_format($blockloadprice->over_price, 2) }}/sqft</h3>
+      <h3>Under  {{ $blockloadprice->sqft_number }} sqft: ${{ number_format($blockloadprice->under_price, 2) }}</h3>
+      <h3>Over  {{ $blockloadprice->sqft_number }} sqft: ${{ number_format($blockloadprice->over_price, 2) }}/sqft</h3>
     </div>
 
     <div class="report-content">
@@ -105,7 +95,7 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $requirement->title }}</h2>
-      <p>Get familiar with the Requirements.</p>
+      <p>{{ $requirement->sub_title }}</p>
     </div>
 
     <div class="requirements-content">
@@ -127,6 +117,11 @@
 <!--Blockload design Requirements Section -->
 <section class="requirements-section">
   <div class="container">
+     <div class="section-title">
+      <h2>{{ $blockloadrequirement->title }}</h2>
+      <p>{{ $blockloadrequirement->sub_title }}</p>
+    </div>
+
     <div class="requirements-content">
       <div class="requirements-text">
         {!! $blockloadrequirement->description ?? ''!!}
@@ -145,10 +140,9 @@
 <!-- FAQ Section -->
 <section class="faq-section">
   <div class="container">
-    <div class="section-title">
-      <h2>Questions & Answers</h2>
-      <p>Be informed what's included in the package and the project's requirements</p>
-    </div>
+    
+    
+    @include('home.faqtext')
 
     <div class="faq-container">
 

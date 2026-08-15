@@ -18,6 +18,23 @@
 
       <input type="hidden" name="type" value="{{ request('type') }}">
 
+      
+      @php
+          $routename =  request()->route()->getName() ;
+      @endphp
+      @if ($routename != 'blockload')
+        {{-- Title --}}
+        <div class="mb-3">
+          <label>Pricing Title</label>
+          <input type="text" name="main_price_text" class="form-control" value="{{ old('main_price_text', $pricing->main_price_text ?? '') }}" required>
+        </div>
+
+        {{-- Title --}}
+        <div class="mb-3">
+          <label>Pricing Description</label>
+          <input type="text" name="main_price_desc" class="form-control" value="{{ old('main_price_desc', $pricing->main_price_desc ?? '') }}" required>
+        </div>
+      @endif
       {{-- Title --}}
       <div class="mb-3">
         <label>Title</label>
@@ -52,6 +69,25 @@
         <label>Over Price ($)[Per sqft]</label>
         <input type="number" step="0.01" name="over_price" class="form-control"
           value="{{ old('over_price', $pricing->over_price ?? '') }}" required>
+      </div>
+
+      {{-- Over Price --}}
+      <div class="mb-3">
+        <label>Square Fit</label>
+        <input type="number" step="0.01" name="sqft_number" class="form-control"
+          value="{{ old('sqft_number', $pricing->sqft_number ?? '0.00') }}" required>
+      </div>
+
+      @endif
+
+
+      @if (request('type') === 'electrical' || request('type') === 'rescheck')
+
+      {{-- Over Price --}}
+      <div class="mb-3">
+        <label>Days</label>
+        <input type="number" step="1" name="days" class="form-control"
+          value="{{ old('days', $pricing->days ?? '0') }}" required>
       </div>
 
       @endif

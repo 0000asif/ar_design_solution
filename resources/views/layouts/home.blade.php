@@ -3,36 +3,105 @@
 @php
 $setting = App\Models\Setting::first();
 $hours = App\Models\Hour::get();
+$homepage = App\Models\Homepage::first();
 @endphp
 
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+
+<!--  <title>{{ $setting->site_title ?? 'Air Design Solution' }}</title>-->
+
+<!--  {{-- favicon --}}-->
+<!--  @if(!empty($setting->favicon))-->
+<!--  <link rel="icon" href="{{ asset('public/'.$setting->favicon) }}" type="image/x-icon">-->
+<!--  @endif-->
+
+<!--  <meta name="title" content="{{ $setting->meta_title ?? 'Air Design Solution' }}">-->
+<!--  <meta name="description"-->
+<!--    content="{{ $setting->meta_description ?? 'Expert HVAC Design Services tailored to your needs.' }}">-->
+<!--  <meta name="keywords" content="{{ $setting->meta_keywords ?? 'HVAC, Design, Air Conditioning, Ventilation' }}">-->
+
+
+<!--  <meta name="csrf-token" content="{{ csrf_token() }}">-->
+
+<!--  {{-- Meta Image for social sharing (if needed for OG/SEO) --}}-->
+<!--  @if(!empty($setting->meta_image))-->
+<!--  <meta property="og:image" content="{{ asset('public/'.$setting->meta_image) }}">-->
+<!--  @endif-->
+
+
+<!--  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
+<!--  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">-->
+<!--  <link rel="stylesheet" href="{{ asset('home') }}/css/index.css">-->
+
+
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>{{ $setting->site_title ?? 'Air Design Solution' }}</title>
+    {{-- SEO Title --}}
+    <title>{{ $setting->site_title ?? 'Air Design Solution' }}</title>
 
-  {{-- favicon --}}
-  @if(!empty($setting->favicon))
-  <link rel="icon" href="{{ asset('public/'.$setting->favicon) }}" type="image/x-icon">
-  @endif
+    {{-- Favicon --}}
+    @if(!empty($setting->favicon))
+        <link rel="icon"
+              href="{{ asset('public/'.$setting->favicon) }}"
+              type="image/x-icon">
+    @endif
 
-  <meta name="title" content="{{ $setting->meta_title ?? 'Air Design Solution' }}">
-  <meta name="description"
-    content="{{ $setting->meta_description ?? 'Expert HVAC Design Services tailored to your needs.' }}">
-  <meta name="keywords" content="{{ $setting->meta_keywords ?? 'HVAC, Design, Air Conditioning, Ventilation' }}">
+    {{-- SEO Meta --}}
+    <meta name="title"
+          content="{{ $setting->meta_title ?? 'Air Design Solution' }}">
+
+    <meta name="description"
+          content="{{ $setting->meta_description ?? 'Expert HVAC Design Services tailored to your needs.' }}">
+
+    <meta name="keywords"
+          content="{{ $setting->meta_keywords ?? 'HVAC, Design, Air Conditioning, Ventilation' }}">
+
+    {{-- Google Search Console --}}
+    {{-- এখানে verification meta tag লাগবে না
+         যদি HTML file verification ব্যবহার করো --}}
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    {{-- Canonical URL --}}
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    {{-- Open Graph / Social Sharing --}}
+    <meta property="og:title"
+          content="{{ $setting->meta_title ?? 'Air Design Solution' }}">
+
+    <meta property="og:description"
+          content="{{ $setting->meta_description ?? 'Expert HVAC Design Services tailored to your needs.' }}">
+
+    <meta property="og:url"
+          content="{{ url()->current() }}">
+
+    <meta property="og:type" content="website">
+
+    @if(!empty($setting->meta_image))
+        <meta property="og:image"
+              content="{{ asset('public/'.$setting->meta_image) }}">
+    @endif
+
+    {{-- Font Awesome --}}
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    {{-- Google Font --}}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    {{-- Main CSS --}}
+    <link rel="stylesheet"
+          href="{{ asset('home') }}/css/index.css">
+
+    @yield('meta')
 
 
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-
-  {{-- Meta Image for social sharing (if needed for OG/SEO) --}}
-  @if(!empty($setting->meta_image))
-  <meta property="og:image" content="{{ asset('public/'.$setting->meta_image) }}">
-  @endif
-
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('home') }}/css/index.css">
 
   @stack('css')
   <style>
@@ -43,7 +112,7 @@ $hours = App\Models\Hour::get();
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: -1;
+      z-index: 1;
       overflow: hidden;
     }
 
@@ -79,7 +148,7 @@ $hours = App\Models\Hour::get();
       width: 55px;
       height: 55px;
       bottom: 20px;
-      right: 20px;
+      left: 20px;
       background-color: #25D366;
       color: #fff;
       border-radius: 50%;
@@ -142,7 +211,7 @@ $hours = App\Models\Hour::get();
 
   <!-- Promo Banner -->
   <div class="promo-banner">
-    Refer your friend and get 10% off your next order!
+    {{ $homepage->reffer_text }}
   </div>
 
   <!-- Header -->
@@ -253,11 +322,25 @@ $hours = App\Models\Hour::get();
   <!-- Price Quote Section -->
   <section class="price-quote-section">
     <div class="container">
-      <h2>Price Quote</h2>
-      <p>Ready to work with us? Send us your floor plans and we will review them and send you a price quote.</p>
-      <a href="{{ route('priceQuote') }}" class="price-quote-btn">Price Quote</a>
+      <h2>{{ $homepage->price_quote_title }}</h2>
+      <p>{{ $homepage->price_quote_desc }}</p>
+      <a href="{{ route('priceQuote') }}" class="price-quote-btn">{{ $homepage->price_quote_button }}</a>
     </div>
   </section>
+  
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a7fe85d1d62051d4f67fa01/1k01q7bu8';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 
   <!-- WhatsApp Floating Button -->
   <a href="https://wa.me/{{ $setting->whatsapp }}?text=Hi!%20I%20am%20interested%20in%20your%20services"
@@ -265,10 +348,12 @@ $hours = App\Models\Hour::get();
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- Footer -->
+
+ <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-content">
+        <!-- Column 1: About Company -->
         <div class="footer-column">
           <h3>{{ $setting->site_title }}</h3>
           <p>{{$setting->short_description}}</p>
@@ -280,45 +365,79 @@ $hours = App\Models\Hour::get();
           </div>
         </div>
 
+        <!-- Column 2: Our Services -->
         <div class="footer-column">
           <h3>Our Services</h3>
           <ul class="footer-links">
-            <li><a href="{{ route('manual-jds') }}">Manual JDS Calculations</a></li>
-            <li><a href="{{ route('manual-js') }}">Manual J and Manual S</a></li>
-            <li><a href="{{ route('radiant-design') }}">Radiant Design</a></li>
-            <li><a href="{{ route('rescheck') }}">Rescheck</a></li>
-            <li><a href="{{ route('plumbing-design') }}">Plumbing Design</a></li>
-            <li><a href="{{ route('electrical') }}">Electrical Design</a></li>
-            <li><a href="{{ route('architecture') }}">Architectural Design</a></li>
-            <li><a href="{{ route('materialTakeoff') }}">Material Takeoff</a></li>
+              @if($serviceSettings['Manual JDS'] ?? false)
+                  <li><a href="{{ route('manual-jds') }}">Manual JDS Calculations</a></li>
+              @endif
+
+              @if($serviceSettings['Manual JS'] ?? false)
+                  <li><a href="{{ route('manual-js') }}">Manual J and Manual S</a></li>
+              @endif
+
+              @if($serviceSettings['Radiant Design'] ?? false)
+                  <li><a href="{{ route('radiant-design') }}">Radiant Design</a></li>
+              @endif
+
+              @if($serviceSettings['Rescheck'] ?? false)
+                  <li><a href="{{ route('rescheck') }}">Rescheck</a></li>
+              @endif
+
+              @if($serviceSettings['Plumbing'] ?? false)
+                  <li><a href="{{ route('plumbing-design') }}">Plumbing Design</a></li>
+              @endif
+
+              @if($serviceSettings['Electrical'] ?? false)
+                  <li><a href="{{ route('electrical') }}">Electrical Design</a></li>
+              @endif
+
+              @if($serviceSettings['Architecture'] ?? false)
+                  <li><a href="{{ route('architecture') }}">Architectural Design</a></li>
+              @endif
+
+              @if($serviceSettings['Material Takeoff'] ?? false)
+                  <li><a href="{{ route('materialTakeoff') }}">Material Takeoff</a></li>
+              @endif
           </ul>
         </div>
 
+        <!-- Column 3: Quick Links (নতুন যুক্ত করা হয়েছে) -->
         <div class="footer-column">
-          <h3>Business Hours</h3>
+          <h3>Quick Links</h3>
           <ul class="footer-links">
-            @foreach ($hours as $hour)
-
-            <li>{{ $hour->day }} : {{ $hour->time }}</li>
-            @endforeach
+            <li><a href="{{ url('/about') }}">About Us</a></li>
+            <li><a href="{{ url('/contact') }}">Contact Us</a></li>
+            <li><a href="{{ url('/privacy-policy') }}">Privacy Policy</a></li>
+            <li><a href="{{ url('/terms-of-service') }}">Terms & Conditions</a></li>
+            <li><a href="{{ url('/price-quote') }}">Get Price Quote</a></li>
           </ul>
         </div>
 
+        <!-- Column 4: Contact Info & Hours -->
         <div class="footer-column">
           <h3>Contact Info</h3>
-          <ul class="footer-links">
+          <ul class="footer-links" style="margin-bottom: 20px;">
             <li><i class="fas fa-map-marker-alt"></i> {{ $setting->address }}</li>
             <li><i class="fas fa-phone"></i> {{ $setting->phone }}</li>
             <li><i class="fas fa-envelope"></i> {{ $setting->email }}</li>
             <li><i class="fab fa-whatsapp"></i> {{ $setting->whatsapp }}</li>
           </ul>
+
+          <h3 style="font-size: 1.1rem; margin-top: 15px;">Business Hours</h3>
+          <ul class="footer-links">
+            @foreach ($hours as $hour)
+              <li>{{ $hour->day }} : {{ $hour->time }}</li>
+            @endforeach
+          </ul>
         </div>
       </div>
 
       <div class="copyright">
-        <p>&copy; {{ $setting->copyright_text }} | Powerd by <a href="https://techgiantpro.com" target="_blank"
-            style="color: #25D366">Tech
-            Giant Pro</a> | Developed by Talha & Asif
+        <p>&copy; {{ $setting->copyright_text }} | Powered By <a href="https://ardesignsolution.com/" target="_blank"
+            style="color: green;" > Ar Design Solution </a> | DEVELOPED by <a href="https://techgiantpro.com" target="_blank"
+             style="color: #25D366">Tech Giant Pro</a>
         </p>
       </div>
     </div>

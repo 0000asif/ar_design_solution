@@ -20,6 +20,10 @@ class Pricing extends Model
         'pdf_file',
         'image',
         'status',
+        'days',
         'type',
+        'main_price_text',
+        'main_price_desc',
+        'sqft_number',
     ];
 }

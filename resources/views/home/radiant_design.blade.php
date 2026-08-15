@@ -19,13 +19,16 @@
   </div>
 </section>
 
+
+
 <!-- Pricing Reminder Section -->
 <section class="pricing-reminder">
   <div class="container">
-    <h2>Pricing</h2>
-    <p>Our transparent pricing structure caters to homeowners and businesses of all sizes.</p>
+    <h2>{{  $pricing->main_price_text }}</h2>
+    <p>{{ $pricing->main_price_desc }}</p>
   </div>
 </section>
+
 
 <!-- Report Section -->
 <section class="report-section">
@@ -33,11 +36,11 @@
     <div class="section-title">
       <h2>{{ $pricing->title }}</h2>
       @if($pricing->under_price)
-      <h3>Under 2000sqft: ${{ number_format($pricing->under_price, 2) }}</h3>
+      <h3>Under {{ $pricing->sqft_number }} sqft: ${{ number_format($pricing->under_price, 2) }}</h3>
       @endif
 
       @if($pricing->over_price)
-      <h3>Over 2000sqft: ${{ number_format($pricing->over_price, 2) }}/sqft</h3>
+      <h3>Over {{ $pricing->sqft_number }} sqft: ${{ number_format($pricing->over_price, 2) }}/sqft</h3>
       @endif
     </div>
 
@@ -61,7 +64,7 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $requirement->title }}</h2>
-      <p>Get familiar with the Requirements.</p>
+      <p>{{ $requirement->sub_title }}</p>
     </div>
 
     <div class="requirements-content">
@@ -83,10 +86,8 @@
 <!-- FAQ Section -->
 <section class="faq-section">
   <div class="container">
-    <div class="section-title">
-      <h2>Questions & Answers</h2>
-      <p>Be informed what's included in the package and the project's requirements</p>
-    </div>
+    
+    @include('home.faqtext')
 
     <div class="faq-container">
 

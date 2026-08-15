@@ -23,6 +23,7 @@ class RequirementController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'sub_title' => 'required|string|max:255',
             'description' => 'required|string',
             'button_text' => 'nullable|string|max:100',
             'type' => 'required|string|max:100',

@@ -22,13 +22,16 @@
   </div>
 </section>
 
+
+
 <!-- Pricing Reminder Section -->
 <section class="pricing-reminder">
   <div class="container">
-    <h2>Pricing</h2>
-    <p>Our transparent pricing structure caters to homeowners and businesses of all sizes.</p>
+    <h2>{{  $pricing->main_price_text }}</h2>
+    <p>{{ $pricing->main_price_desc }}</p>
   </div>
 </section>
+
 
 <!-- Report Section -->
 <section class="report-section">
@@ -37,7 +40,7 @@
       <h2>{{ $pricing->title }}</h2>
 
       @if($pricing->price)
-      <h3>${{ number_format($pricing->price, 2) }} with 2 day delivery</h3>
+      <h3>${{ number_format($pricing->price, 2) }} with {{ $pricing->days }} day delivery</h3>
 
       @endif
 
@@ -70,7 +73,7 @@
   <div class="container">
     <div class="section-title">
       <h2>{{ $requirement->title }}</h2>
-      <p>Get familiar with the Requirements.</p>
+      <p>{{ $requirement->sub_title }}</p>
     </div>
 
     <div class="requirements-content">
@@ -99,10 +102,8 @@
 @if($faqs->count())
 <section class="faq-section">
   <div class="container">
-    <div class="section-title">
-      <h2>Questions & Answers</h2>
-      <p>Be informed what's included in the package and the project's requirements</p>
-    </div>
+    
+    @include('home.faqtext')
 
     <div class="faq-container">
       @foreach ($faqs as $faq)

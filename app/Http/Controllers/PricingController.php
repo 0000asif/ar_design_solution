@@ -84,6 +84,7 @@ class PricingController extends Controller
             'pdf_file' => 'nullable|file|mimes:pdf|max:50048',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5048',
             'type' => 'required|string|max:100',
+            'days'=>'nullable|numeric', 
         ]);
 
         $data = $request->all();

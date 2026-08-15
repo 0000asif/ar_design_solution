@@ -1,6 +1,6 @@
 <!-- BEGIN: Sidebar-->
 <div class="page-sidebar custom-scroll" id="sidebar">
-    <div class="sidebar-header"><a class="sidebar-brand" href="{{ URL::to('dashboard')}}">Asif Hossain</a><a
+    <div class="sidebar-header"><a class="sidebar-brand" href="{{ URL::to('dashboard')}}">ADMIN</a><a
             class="sidebar-brand-mini" href="{{ route('dashboard') }}">AJ</a><span class="sidebar-points"><span
                 class="badge badge-success badge-point mr-2"></span><span
                 class="badge badge-danger badge-point mr-2"></span><span
@@ -169,6 +169,16 @@
             <ul class="nav-2-level">
                 <li><a href="{{ route('settings.index') }}">Update Settings</a></li>
                 <li><a href="{{ route('hours.index') }}">Service Hours</a></li>
+            </ul>
+        </li>
+
+
+        <li><a href="javascript:;"><i class="sidebar-item-icon ft-anchor"></i><span class="nav-label">Pages Text
+                </span><i class="arrow la la-angle-right"></i></a>
+            <ul class="nav-2-level">
+                <li><a href="{{ route('homepage') }}">Home Page</a></li>
+                <li><a href="{{ route('faq.homepage') }}">FAQ Section Text</a></li>
+                <li><a href="{{ route('pricepage') }}">Price Page Text</a></li>
             </ul>
         </li>
 

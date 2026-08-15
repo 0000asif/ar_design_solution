@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Homepage -->
+    <url>
+        <loc>https://www.ardesignsolution.com/</loc>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- Important Information Pages (নতুন যুক্ত করা হয়েছে) -->
+    <url>
+        <loc>https://www.ardesignsolution.com/about</loc>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/contact</loc>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/privacy-policy</loc>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/terms-of-service</loc>
+        <priority>0.5</priority>
+    </url>
+
+    <!-- Service Pages -->
+    <url>
+        <loc>https://www.ardesignsolution.com/manual-jds</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/manual-js</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/radiant-design</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/rescheck</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/plumbing-design</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/electrical</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/architecture</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/material-take-off</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.ardesignsolution.com/price-quote</loc>
+        <priority>0.8</priority>
+    </url>
+
+</urlset>
