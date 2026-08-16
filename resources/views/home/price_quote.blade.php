@@ -892,6 +892,10 @@
 
 @section('content')
 
+  @php
+    $pricetext = App\Models\PricePage::first();
+  @endphp
+
   <div id="loader" class="loader-overlay">
     <div class="loader"></div>
     <p>Processing your payment...</p>
@@ -1173,11 +1177,11 @@
         let html = '';
         selectedServices.forEach(service => {
           html += `
-                                <div class="summary-item">
-                                    <span>${service.name}</span>
-                                    <span>$${service.price.toFixed(2)}</span>
-                                </div>
-                            `;
+                                    <div class="summary-item">
+                                        <span>${service.name}</span>
+                                        <span>$${service.price.toFixed(2)}</span>
+                                    </div>
+                                `;
         });
 
         summaryContent.innerHTML = html;
@@ -1210,6 +1214,24 @@
 
       submitBtn.addEventListener('click', function (e) {
         e.preventDefault();
+
+        // ===== GA4 dataLayer Push =====
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'event': 'generate_lead',
+          'lead_source': 'price_quote_form',
+          'selected_services': selectedServices.map(s => s.name).join(', '),
+          'total_price': totalPrice,
+          'currency': 'USD',
+          'square_footage': parseInt(document.getElementById('squareFootage').value) || 0,
+          'form_data': {
+            'first_name': document.getElementById('firstName').value,
+            'last_name': document.getElementById('lastName').value,
+            'email': document.getElementById('email').value,
+            'phone': document.getElementById('phone').value
+          }
+        });
+        // ===== dataLayer Push End =====
 
         // Show loader
         document.getElementById('loader').style.display = 'flex';

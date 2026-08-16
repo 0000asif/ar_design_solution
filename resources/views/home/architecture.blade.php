@@ -787,76 +787,89 @@
 @endpush
 
 @section('content')
-<!-- Hero Section -->
-<section class="hero">
-  <div class="container">
-    <h1 class="hero-title">{{ $hero->title }}</h1>
-    <p class="hero-subtitle">{!! nl2br($hero->description) !!}</p>
-    <a href="#designs" class="hero-btn">{{ $hero->button_text }}</a>
-  </div>
-</section>
-
-<!-- Design Showcase Section -->
-<section class="designs-section" id="designs">
-  <div class="container">
-    <div class="section-title">
-      <h2>Design Collection</h2>
-      <p>Browse our extensive portfolio of architectural designs. Filter by style, size, or budget to find your
-        perfect match.</p>
+  {{-- ===== GA4 dataLayer Push ===== --}}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      'event': 'view_item',
+      'ecommerce': {
+        'item_list_id': 'service_list',
+        'item_list_name': 'HVAC Services',
+        
+      }
+    });
+  </script>
+  {{-- ===== dataLayer Push End ===== --}}
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">{{ $hero->title }}</h1>
+      <p class="hero-subtitle">{!! nl2br($hero->description) !!}</p>
+      <a href="#designs" class="hero-btn">{{ $hero->button_text }}</a>
     </div>
+  </section>
 
-    <!-- Filter Controls -->
-    <div class="filter-controls">
-      <button class="filter-btn active" data-filter="all">All Designs</button>
-
-      @foreach ($categories as $category)
-      <button class="filter-btn" data-filter="{{ Str::slug($category->name) }}">{{ $category->name }}</button>
-      @endforeach
-
-    </div>
-
-    <!-- Designs Grid -->
-    <div class="designs-grid" id="designsGrid">
-      <!-- Design cards will be populated by JavaScript -->
-    </div>
-
-    <!-- See More Button -->
-    <div class="see-more-container">
-      <button class="see-more-btn" id="seeMoreBtn">Load More Designs</button>
-    </div>
-  </div>
-</section>
-
-<!-- Services Section -->
-<section class="services-section">
-  <div class="container">
-    <div class="section-title">
-      <h2>Our Architectural Services</h2>
-      <p>Beyond pre-designed plans, we offer comprehensive architectural services tailored to your needs</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <i class="fas fa-drafting-compass service-icon"></i>
-        <h3>Custom Design</h3>
-        <p>Work with our architects to create a completely custom design tailored to your specific needs, site, and
-          budget.</p>
+  <!-- Design Showcase Section -->
+  <section class="designs-section" id="designs">
+    <div class="container">
+      <div class="section-title">
+        <h2>Design Collection</h2>
+        <p>Browse our extensive portfolio of architectural designs. Filter by style, size, or budget to find your
+          perfect match.</p>
       </div>
 
-      <div class="service-card">
-        <i class="fas fa-cube service-icon"></i>
-        <h3>3D Visualization</h3>
-        <p>See your project come to life with photorealistic 3D renderings before construction begins.</p>
+      <!-- Filter Controls -->
+      <div class="filter-controls">
+        <button class="filter-btn active" data-filter="all">All Designs</button>
+
+        @foreach ($categories as $category)
+        <button class="filter-btn" data-filter="{{ Str::slug($category->name) }}">{{ $category->name }}</button>
+        @endforeach
+
       </div>
 
-      <div class="service-card">
-        <i class="fas fa-file-contract service-icon"></i>
-        <h3>Construction Documents</h3>
-        <p>Complete set of architectural drawings and specifications needed for permitting and construction.</p>
+      <!-- Designs Grid -->
+      <div class="designs-grid" id="designsGrid">
+        <!-- Design cards will be populated by JavaScript -->
+      </div>
+
+      <!-- See More Button -->
+      <div class="see-more-container">
+        <button class="see-more-btn" id="seeMoreBtn">Load More Designs</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Architectural Services</h2>
+        <p>Beyond pre-designed plans, we offer comprehensive architectural services tailored to your needs</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-drafting-compass service-icon"></i>
+          <h3>Custom Design</h3>
+          <p>Work with our architects to create a completely custom design tailored to your specific needs, site, and
+            budget.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-cube service-icon"></i>
+          <h3>3D Visualization</h3>
+          <p>See your project come to life with photorealistic 3D renderings before construction begins.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fas fa-file-contract service-icon"></i>
+          <h3>Construction Documents</h3>
+          <p>Complete set of architectural drawings and specifications needed for permitting and construction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 @endsection
 
 
