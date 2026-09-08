@@ -63,8 +63,13 @@
 
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  {{-- Canonical URL --}}
-  <link rel="canonical" href="{{ url()->current() }}">
+  {{-- Dynamic Canonical URL with HTTPS & non-WWW enforced --}}
+  @php
+    $canonicalUrl = preg_replace('/^http:/i', 'https:', request()->url());
+    $canonicalUrl = str_replace('://www.', '://', $canonicalUrl);
+  @endphp
+  <link rel="canonical" href="{{ $canonicalUrl }}" />
+
 
   {{-- Open Graph / Social Sharing --}}
   <meta property="og:title" content="{{ $setting->meta_title ?? 'Air Design Solution' }}">

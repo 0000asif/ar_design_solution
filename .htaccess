@@ -18,6 +18,17 @@
     RewriteEngine On
 
     # ===============================
+    # 📌 Force HTTPS & non-WWW (SEO Fix)
+    # ===============================
+    # 1. Force HTTP to HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://ardesignsolution.com/$1 [R=301,L]
+
+    # 2. Redirect www to non-www
+    RewriteCond %{HTTP_HOST} ^www\.ardesignsolution\.com$ [NC]
+    RewriteRule ^(.*)$ https://ardesignsolution.com/$1 [R=301,L]
+
+    # ===============================
     # 📌 Handle Authorization Header
     # ===============================
     RewriteCond %{HTTP:Authorization} .
