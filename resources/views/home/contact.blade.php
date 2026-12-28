@@ -128,11 +128,15 @@
 @endpush
 
 @section('content')
+@php
+    $dynamicPage = \App\Models\Page::findBySlug('contact');
+@endphp
+
   <div class="container">
     <div class="page-wrapper">
 
       <div class="header-section">
-        <h1>Contact Us</h1>
+        <h1>{{ $dynamicPage->title ?? 'Contact Us' }}</h1>
         <p>Have questions about a project or need assistance? Reach out to our engineering team.</p>
       </div>
 
@@ -174,11 +178,17 @@
 
         <!-- Contact Info -->
         <div>
+          @if ($dynamicPage && $dynamicPage->content)
+            <div class="contact-dynamic-content contact-info-card">
+              {!! $dynamicPage->content !!}
+            </div>
+          @endif
+
           <div class="contact-info-card">
             <h4>📍 Direct Communication</h4>
-            <p><strong>Email:</strong> support@ardesignsolution.com</p>
+            <p><strong>Email:</strong> {{ \App\Models\Setting::first()->email ?? 'support@ardesignsolution.com' }}</p>
             <p><strong>Website:</strong> www.ardesignsolution.com</p>
-            <p><strong>Support Hours:</strong> Mon - Sat (9:00 AM - 6:00 PM EST)</p>
+            <p><strong>Support Hours:</strong> 24/7 Hours</p>
           </div>
 
           <div class="contact-info-card" style="border-color: #0ea5e9;">

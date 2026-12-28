@@ -63,40 +63,50 @@
 @endpush
 
 @section('content')
+@php
+    $dynamicPage = \App\Models\Page::findBySlug('terms-of-service');
+@endphp
+
 <div class="container">
   <div class="page-wrapper">
-    
+
     <div class="header-section">
-      <h1>Terms & Conditions</h1>
-      <p>Last Updated: August 2026</p>
+      <h1>{{ $dynamicPage->title ?? 'Terms &amp; Conditions' }}</h1>
+      <p>Last Updated: {{ now()->format('F Y') }}</p>
     </div>
 
-    <div class="policy-content">
-      <section>
-        <h3>1. Acceptance of Terms</h3>
-        <p>By using <strong>AR Design Solution</strong> (ardesignsolution.com) and purchasing our engineering design or calculation services, you agree to be bound by these Terms and Conditions. Please read them carefully before initiating an order.</p>
-      </section>
+    @if ($dynamicPage && $dynamicPage->content)
+      <div class="policy-content">
+        {!! $dynamicPage->content !!}
+      </div>
+    @else
+      <div class="policy-content">
+        <section>
+          <h3>1. Acceptance of Terms</h3>
+          <p>By using <strong>AR Design Solution</strong> (ardesignsolution.com) and purchasing our engineering design or calculation services, you agree to be bound by these Terms and Conditions. Please read them carefully before initiating an order.</p>
+        </section>
 
-      <section>
-        <h3>2. Scope of Services</h3>
-        <p>We provide technical design reports, HVAC Manual J/D/S calculations, ResCheck, architectural layouts, and material take-offs. Deliverables are generated based on the information, blueprints, and dimensions provided by the client.</p>
-      </section>
+        <section>
+          <h3>2. Scope of Services</h3>
+          <p>We provide technical design reports, HVAC Manual J/D/S calculations, ResCheck, architectural layouts, and material take-offs. Deliverables are generated based on the information, blueprints, and dimensions provided by the client.</p>
+        </section>
 
-      <section>
-        <h3>3. Client Responsibilities</h3>
-        <p>Clients are required to submit accurate plan details and requirements. AR Design Solution is not liable for delayed approvals or revision costs arising from incorrect information provided by the client.</p>
-      </section>
+        <section>
+          <h3>3. Client Responsibilities</h3>
+          <p>Clients are required to submit accurate plan details and requirements. AR Design Solution is not liable for delayed approvals or revision costs arising from incorrect information provided by the client.</p>
+        </section>
 
-      <section>
-        <h3>4. Revisions Policy</h3>
-        <p>Minor revisions directly linked to the original plan submission are provided free of charge. Structural changes, major floor plan modifications, or scope alterations post-delivery may incur an additional fee.</p>
-      </section>
+        <section>
+          <h3>4. Revisions Policy</h3>
+          <p>Minor revisions directly linked to the original plan submission are provided free of charge. Structural changes, major floor plan modifications, or scope alterations post-delivery may incur an additional fee.</p>
+        </section>
 
-      <section>
-        <h3>5. Contact Information</h3>
-        <p>If you have any questions regarding our Terms & Conditions, please contact us at <strong>support@ardesignsolution.com</strong>.</p>
-      </section>
-    </div>
+        <section>
+          <h3>5. Contact Information</h3>
+          <p>If you have any questions regarding our Terms &amp; Conditions, please contact us at <strong>support@ardesignsolution.com</strong>.</p>
+        </section>
+      </div>
+    @endif
 
   </div>
 </div>

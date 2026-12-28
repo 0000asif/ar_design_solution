@@ -179,6 +179,7 @@
                 <li><a href="{{ route('homepage') }}">Home Page</a></li>
                 <li><a href="{{ route('faq.homepage') }}">FAQ Section Text</a></li>
                 <li><a href="{{ route('pricepage') }}">Price Page Text</a></li>
+                <li><a href="{{ route('pages.index') }}">Dynamic Pages</a></li>
             </ul>
         </li>
 

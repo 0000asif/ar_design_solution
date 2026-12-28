@@ -16,6 +16,7 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\RequirementController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\TextController;
 use App\Http\Controllers\UserPermissionController;
@@ -131,6 +132,8 @@ Route::middleware('auth')->group(function () {
         Route::get('homepagetext',[TextController::class,'homepage'])->name('homepage');
         Route::get('pagetext/faq',[TextController::class,'faqpagetext'])->name('faq.homepage');
         Route::post('updatehomepage/{id}',[TextController::class,'updatehomepage'])->name('homepage.update');
+
+        Route::resource('pages', PageController::class);
 
 
         Route::get('price-quotepage',[TextController::class,'pricepage'])->name('pricepage');

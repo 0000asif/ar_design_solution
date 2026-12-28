@@ -72,40 +72,50 @@
 @endpush
 
 @section('content')
+@php
+    $dynamicPage = \App\Models\Page::findBySlug('privacy-policy');
+@endphp
+
 <div class="container">
   <div class="page-wrapper">
-    
+
     <div class="header-section">
-      <h1>Privacy Policy</h1>
-      <p>Last Updated: August 2026</p>
+      <h1>{{ $dynamicPage->title ?? 'Privacy Policy' }}</h1>
+      <p>Last Updated: {{ now()->format('F Y') }}</p>
     </div>
 
-    <div class="policy-content">
-      <section>
-        <h3>1. Information We Collect</h3>
-        <p>When you interact with <strong>AR Design Solution</strong> or place an order, we collect information necessary to complete your engineering reports. This includes:</p>
-        <ul>
-          <li>Contact details (Name, Email Address, Phone Number).</li>
-          <li>Project files (Blueprints, Floor Plans, Engineering notes).</li>
-          <li>Billing and payment processing details.</li>
-        </ul>
-      </section>
+    @if ($dynamicPage && $dynamicPage->content)
+      <div class="policy-content">
+        {!! $dynamicPage->content !!}
+      </div>
+    @else
+      <div class="policy-content">
+        <section>
+          <h3>1. Information We Collect</h3>
+          <p>When you interact with <strong>AR Design Solution</strong> or place an order, we collect information necessary to complete your engineering reports. This includes:</p>
+          <ul>
+            <li>Contact details (Name, Email Address, Phone Number).</li>
+            <li>Project files (Blueprints, Floor Plans, Engineering notes).</li>
+            <li>Billing and payment processing details.</li>
+          </ul>
+        </section>
 
-      <section>
-        <h3>2. How We Use Your Information</h3>
-        <p>Your information is used strictly to process orders, generate engineering calculations, communicate project status, and improve our services. We do not sell or trade your data to third parties.</p>
-      </section>
+        <section>
+          <h3>2. How We Use Your Information</h3>
+          <p>Your information is used strictly to process orders, generate engineering calculations, communicate project status, and improve our services. We do not sell or trade your data to third parties.</p>
+        </section>
 
-      <section>
-        <h3>3. Data Protection</h3>
-        <p>We implement robust security practices to keep your personal information and project blueprints safe from unauthorized access, disclosure, or modification.</p>
-      </section>
+        <section>
+          <h3>3. Data Protection</h3>
+          <p>We implement robust security practices to keep your personal information and project blueprints safe from unauthorized access, disclosure, or modification.</p>
+        </section>
 
-      <section>
-        <h3>4. Contact Us</h3>
-        <p>For questions or data access requests regarding this Privacy Policy, please email us at <strong>support@ardesignsolution.com</strong>.</p>
-      </section>
-    </div>
+        <section>
+          <h3>4. Contact Us</h3>
+          <p>For questions or data access requests regarding this Privacy Policy, please email us at <strong>support@ardesignsolution.com</strong>.</p>
+        </section>
+      </div>
+    @endif
 
   </div>
 </div>

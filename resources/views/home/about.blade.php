@@ -101,40 +101,52 @@
 @endpush
 
 @section('content')
+@php
+    $dynamicPage = \App\Models\Page::findBySlug('about');
+@endphp
+
 <div class="container">
   <div class="page-wrapper">
     
     <div class="header-section">
-      <h1>About AR Design Solution</h1>
-      <p>Delivering high-precision engineering calculations, MEP design, architectural plans, and structural estimation tailored to your building requirements.</p>
+      <h1>{{ $dynamicPage->title ?? 'About AR Design Solution' }}</h1>
+      @if ($dynamicPage)
+        <p>Delivering high-precision engineering calculations, MEP design, architectural plans, and structural estimation tailored to your building requirements.</p>
+      @endif
     </div>
 
-    <div class="info-card">
-      <h3>Who We Are</h3>
-      <p>
-        At <strong>AR Design Solution</strong>, we specialize in providing code-compliant engineering calculations and design services for residential and commercial projects across North America. From precise HVAC Manual J/D/S calculations to structural architecture and material take-offs, we bridge the gap between architectural vision and engineering reality.
-      </p>
-      <p class="mb-0 mt-3">
-        Our dedicated team of professionals ensures fast turnaround times, precise standards, and smooth permit approval processes for contractors, builders, and homeowners.
-      </p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-box">
-        <h4>⚡ Fast Turnaround</h4>
-        <p>Rapid delivery on HVAC calculations and design reports to keep your projects on schedule.</p>
+    @if ($dynamicPage && $dynamicPage->content)
+      <div class="policy-content about-dynamic-content">
+        {!! $dynamicPage->content !!}
+      </div>
+    @else
+      <div class="info-card">
+        <h3>Who We Are</h3>
+        <p>
+          At <strong>AR Design Solution</strong>, we specialize in providing code-compliant engineering calculations and design services for residential and commercial projects across North America. From precise HVAC Manual J/D/S calculations to structural architecture and material take-offs, we bridge the gap between architectural vision and engineering reality.
+        </p>
+        <p class="mb-0 mt-3">
+          Our dedicated team of professionals ensures fast turnaround times, precise standards, and smooth permit approval processes for contractors, builders, and homeowners.
+        </p>
       </div>
 
-      <div class="feature-box">
-        <h4>✅ Code Compliant</h4>
-        <p>Fully compliant with ACCA Manual J/D/S standards, ResCheck, and local building codes.</p>
-      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h4>⚡ Fast Turnaround</h4>
+          <p>Rapid delivery on HVAC calculations and design reports to keep your projects on schedule.</p>
+        </div>
 
-      <div class="feature-box">
-        <h4>🛠️ Comprehensive Services</h4>
-        <p>End-to-end design solutions including Electrical, Plumbing, Radiant, and Architectural designs.</p>
+        <div class="feature-box">
+          <h4>✅ Code Compliant</h4>
+          <p>Fully compliant with ACCA Manual J/D/S standards, ResCheck, and local building codes.</p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🛠️ Comprehensive Services</h4>
+          <p>End-to-end design solutions including Electrical, Plumbing, Radiant, and Architectural designs.</p>
+        </div>
       </div>
-    </div>
+    @endif
 
   </div>
 </div>
