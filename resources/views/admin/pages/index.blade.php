@@ -4,9 +4,9 @@
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="box-title">Dynamic Pages</h5>
-        <a href="{{ route('pages.create') }}" class="btn btn-primary btn-sm">
+        {{-- <a href="{{ route('pages.create') }}" class="btn btn-primary btn-sm">
             <i class="fa fa-plus"></i> New Page
-        </a>
+        </a> --}}
     </div>
 
     <div class="card-body">
